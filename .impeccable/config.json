@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "identidad-fase-2/herramientas/direccion-de-arte.plantilla.html"
+        ],
+        "createdAt": "2026-11-27T14:58:18.690Z",
+        "reason": "Claude: falso positivo; la plantilla toma los tamaños de css/muestra.css (titular 6rem, h2 3.25rem, h3 1.5rem, texto 1.06rem), y el HTML armado y el CSS pasaron el detector sin este aviso"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "identidad-fase-2/herramientas/libro.plantilla.html"
+        ],
+        "createdAt": "2026-11-27T15:53:31.307Z",
+        "reason": "Claude: la plantilla no resuelve las capas SVG; los textos señalados van sobre el papel crema del sello (contraste 5.8:1 a 13:1); el HTML armado se revisa con detect y con capturas"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "identidad-fase-2/herramientas/libro.plantilla.html"
+        ],
+        "createdAt": "2026-11-27T15:53:31.737Z",
+        "reason": "Claude: son sombras de elevación con desplazamiento (no halos sin desplazamiento) sobre una página azul media, no un fondo oscuro"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "identidad-fase-2/herramientas/libro.plantilla.html"
+        ],
+        "createdAt": "2026-11-27T15:53:32.165Z",
+        "reason": "Claude: falso positivo; los contenedores señalados (prueba, mesa, caja, postal, tarjeta) tienen padding propio que el detector no lee en la plantilla; verificado en las capturas"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "identidad-fase-2/herramientas/libro.plantilla.html"
+        ],
+        "createdAt": "2026-11-27T16:01:55.621Z",
+        "reason": "Claude: falso positivo; el radial-gradient es la fila de perforación (puntos de borde duro de 2.6px repetidos a 12px), no un halo que se desvanece"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bodoni moda",
+        "files": [
+          "identidad-fase-2/css/muestra.css"
+        ],
+        "createdAt": "2026-11-27T16:12:56.187Z",
+        "reason": "El usuario pidió un botón para cambiar la letra; Bodoni Moda es la alternativa didona de ese botón en la hoja de muestra y ya figura como alternativa en el sidecar"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "tienda-fase-3/css/tienda.css"
+        ],
+        "createdAt": "2026-11-27T18:59:07.918Z",
+        "reason": "Claude: .barra::before is the 6px airmail envelope stripe running across the full top edge of the fixed bar (DESIGN.md airmail border), not a one-side accent on a card"
+      }
+    ]
+  }
+}

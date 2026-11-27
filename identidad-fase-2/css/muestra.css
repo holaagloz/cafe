@@ -1,0 +1,337 @@
+/* ============================================================
+   Hoja de muestra de la dirección de arte
+   Gloz Coffee · Mundo: «Correo de altura». Azul vía aérea o cafetal, sellos grabados.
+   ============================================================ */
+
+@font-face{font-family:"Castoro Titling";src:url("../fonts/castoro-titling.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Castoro";src:url("../fonts/castoro.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Castoro";src:url("../fonts/castoro-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("../fonts/bodoni-moda.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("../fonts/bodoni-moda-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Archivo";src:url("../fonts/archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";src:url("../fonts/archivo-var-ext.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C4}
+
+:root{
+  /* Colores de marca */
+  --verde:#1A5226;          /* verde cafeto: la hoja, página de la versión cafetal */
+  --cereza-madura:#C71926;  /* la cereza en el árbol */
+  --grano:#5A3422;          /* grano tostado: bloques de la versión cafetal */
+  --grano-tinta:#6A3B23;    /* grano tostado como tinta del grabado */
+  --pintona:#F4B740;        /* la cereza pintona, amarilla-naranja */
+  --correo:#16224A;         /* tinta de correo: texto de los botones */
+  --papel:#EDE3CC;          /* papel goma: sellos, etiquetas, bolsa */
+  --tinta:#2A1A12;          /* tinta espresso: grabado y texto sobre papel */
+  --tinta-2:#5E4A3B;        /* texto secundario sobre papel */
+
+  /* Acentos */
+  --honey:#C9842B;          /* ámbar honey: lo que pide acción */
+  --honey-claro:#DDA04F;
+  --cereza:#9E2B25;         /* rojo cereza: matasellos */
+  --aereo:#2B4592;          /* azul vía aérea: el grabado */
+
+  /* Página: azul vía aérea (por defecto) */
+  --fondo:var(--aereo);
+  --fondo-2:#243B83;        /* bloques sobre la página */
+  --filete:#5567A6;         /* filetes finos */
+  --texto:var(--papel);
+  --texto-2:#C9CFE6;
+  --acento:var(--honey-claro); /* símbolo, línea de vuelo, foco */
+  --acento-texto:#E7B56A;
+  --tira-a:rgba(237,227,204,.09);
+  --tira-b:rgba(237,227,204,.03);
+  --tira-borde:rgba(237,227,204,.32);
+  --sombra:rgba(8,14,40,.45);
+  --grabado:var(--aereo);   /* tinta del grabado de los sellos */
+  --matasellos:var(--cereza);
+  --borde-1:var(--cereza);  /* franjas del borde de correo aéreo */
+  --borde-2:var(--aereo);
+
+  /* Acción */
+  --cta:var(--honey-claro);
+  --cta-texto:var(--correo);
+  --cta-hover:#E8B66E;
+
+  /* Banda de proceso */
+  --p-lavado:#8FA39C;
+  --p-blanco:#E9DDB0;
+  --p-amarillo:#E2B23F;
+  --p-rojo:#B5432F;
+  --p-negro:#4B2B20;
+  --p-natural:#7A2C3F;
+  --p-anaerobico:#3D3F7A;
+
+  /* Letras */
+  --f-grab:"Castoro Titling","Castoro",Georgia,serif;
+  --f-serif:"Castoro",Georgia,serif;
+  --f-sans:"Archivo",system-ui,sans-serif;
+
+  --t-marca:clamp(3rem,1.6rem + 6.4vw,6rem);
+  --t-h2:clamp(2rem,1.4rem + 2.6vw,3.25rem);
+  --t-h3:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --t-cuerpo:clamp(1rem,.96rem + .2vw,1.0625rem);
+  --t-chico:.8125rem;
+
+  /* Espacio */
+  --margen:clamp(1.25rem,.6rem + 3vw,4rem);
+  --sec:clamp(3rem,2rem + 6vw,8rem);
+  --sello-w:min(64vw,270px,36svh);
+
+  /* Movimiento (pareja de M en muestra.js) */
+  --ease:cubic-bezier(.25,1,.5,1);      /* power3.out */
+  --ease-io:cubic-bezier(.76,0,.24,1);  /* power3.inOut */
+  --t-hover:.45s;
+}
+
+/* Página: cafetal. Colores medidos en las fotos del cafeto: hoja, cereza madura, grano tostado */
+[data-fondo="cafetal"]{
+  --fondo:var(--verde);
+  --fondo-2:var(--grano);
+  --filete:#3E7547;
+  --texto:var(--papel);
+  --texto-2:#D3E2C6;
+  --acento:var(--pintona);
+  --acento-texto:var(--pintona);
+  --tira-a:rgba(237,227,204,.09);
+  --tira-b:rgba(237,227,204,.03);
+  --tira-borde:rgba(237,227,204,.3);
+  --sombra:rgba(6,24,10,.5);
+  --cta-texto:#3A1F12;
+  --grabado:var(--grano-tinta);
+  --matasellos:var(--cereza-madura);
+  --borde-1:var(--cereza-madura);
+  --borde-2:var(--grano);
+}
+
+/* Letra alternativa: didona de alto contraste */
+[data-letra="didona"]{
+  --f-grab:"Bodoni Moda",Didot,"Bodoni 72",serif;
+  --f-serif:"Bodoni Moda",Didot,"Bodoni 72",serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--filete) var(--fondo);scroll-behavior:smooth}
+html.lenis{scroll-behavior:auto}
+html.fondo-anim body{transition:background-color .6s var(--ease),color .6s var(--ease)}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--f-sans);font-size:var(--t-cuerpo);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--honey);color:var(--correo)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:2px}
+button{font:inherit;color:inherit}
+
+/* ---------- Perforado: dentado solo en las orillas ---------- */
+.perforado{--r:4px;--s:12px;
+  -webkit-mask:
+    radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,
+    radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,
+    radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,
+    radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+  mask:
+    radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,
+    radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,
+    radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,
+    radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat}
+
+/* ---------- Aviso de muestra ---------- */
+.aviso{position:absolute;top:1.4rem;right:var(--margen);z-index:5;margin:0;font-size:.75rem;font-stretch:80%;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2)}
+
+/* ============ INICIO: PORTADA ============ */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:3.25rem var(--margen) 2.5rem;isolation:isolate}
+.portada__sello{position:relative;z-index:1;width:var(--sello-w);flex:none}
+.sello{margin:0;filter:drop-shadow(0 12px 16px var(--sombra)) drop-shadow(0 1px 2px var(--sombra))}
+.sello__svg{width:100%;height:auto;color:var(--grabado)}
+.sello__svg .grabado path,.sello__svg .grabado circle{fill:none;stroke:var(--grabado)}
+.sello__svg .grabado .grab-papel{fill:var(--papel);stroke:none}
+.sello__svg .grab-cota circle{fill:var(--grabado)}
+.sello__svg .grab-cota path{fill:none;stroke:var(--grabado)}
+.sello__svg .grab-cota text{fill:var(--grabado);stroke:none;font:500 7.5px var(--f-sans);letter-spacing:.06em}
+.sello__marco{fill:none;stroke:var(--tinta)}
+.sello__banda{fill:var(--p-amarillo)}
+.sello__papel{fill:var(--papel)}
+.sello__marca{font-family:var(--f-grab);font-size:40px;letter-spacing:.14em;fill:var(--tinta)}
+.sello__sub{font:500 11px var(--f-sans);font-stretch:78%;letter-spacing:.24em;fill:var(--tinta)}
+.sello__dato{font:500 13px var(--f-sans);font-stretch:76%;letter-spacing:.16em;fill:var(--tinta)}
+.sello__valor{font-family:var(--f-grab);font-size:104px;letter-spacing:.01em;fill:var(--tinta)}
+.sello__unidad{font:600 13px var(--f-sans);font-stretch:76%;letter-spacing:.34em;fill:var(--tinta)}
+
+.matasellos{position:absolute;z-index:2;width:62%;top:21%;right:-24%;color:var(--matasellos);mix-blend-mode:multiply;pointer-events:none;overflow:visible}
+
+/* tira de glassine que sostiene el sello */
+.tira{position:absolute;left:0;right:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--tira-a),var(--tira-b) 45%,var(--tira-a));border-top:1px solid var(--tira-borde);border-bottom:1px solid var(--sombra);backdrop-filter:saturate(.85)}
+.tira--sello{left:-16%;right:-16%;top:64%;height:30%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));border-top-color:rgba(255,255,255,.45);backdrop-filter:brightness(.97) saturate(.85)}
+
+.portada__texto{position:relative;z-index:3;width:100%;max-width:34rem;display:flex;flex-direction:column;align-items:flex-start}
+.marca{display:flex;align-items:center;gap:.9rem;margin:0}
+.marca__simbolo{width:clamp(3.25rem,2.6rem + 2.2vw,4.75rem);height:auto;color:var(--acento);flex:none}
+.marca__simbolo[hidden]{display:none}
+.marca__nombre{font-optical-sizing:auto;text-transform:uppercase;font-family:var(--f-grab);font-weight:400;font-size:var(--t-marca);line-height:.95;letter-spacing:.04em;margin:0;padding-block:.12em}
+/* la máscara de SplitText deja aire para la tilde de la Í */
+.marca__nombre .linea-mask{padding-top:.22em;margin-top:-.22em;padding-bottom:.08em;margin-bottom:-.08em}
+.portada__emision{margin:.5rem 0 0;font-size:var(--t-chico);font-stretch:82%;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-2)}
+.portada__frase{margin:.9rem 0 1.4rem;font-family:var(--f-serif);font-style:italic;font-size:clamp(1.2rem,1.05rem + .9vw,1.75rem);line-height:1.3;max-width:26ch;text-wrap:balance}
+
+.camino{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.camino path{fill:none;stroke:var(--acento);stroke-width:1.25;stroke-linejoin:miter;opacity:.8}
+
+.indice{list-style:none;margin:2.25rem 0 0;padding:0;width:100%;border-top:1px solid var(--filete);font-size:.9375rem}
+.indice li{display:flex;align-items:center;gap:.8rem;min-height:2.75rem;border-bottom:1px solid var(--filete)}
+.indice a{display:flex;align-items:center;gap:.8rem;flex:1;min-height:2.75rem;text-decoration:none;transition:color var(--t-hover) var(--ease)}
+.indice a:hover{color:var(--acento-texto)}
+.indice__luego{margin-left:auto;font-size:.75rem;font-stretch:82%;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2)}
+@media (max-width:899px){.indice .indice__despues{display:none}.controles__etq{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.timbre{--c:var(--honey);--r:1.3px;--s:4.4px;width:.95rem;height:1.15rem;flex:none;background:var(--c)}
+
+@media (min-width:900px){
+  :root{--sello-w:min(34vw,450px,60svh)}
+  .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,7rem);padding:4rem var(--margen)}
+  .portada__sello{justify-self:center}
+  .portada__texto{max-width:30rem}
+}
+/* borde de sobre de correo aéreo */
+.borde-aereo{position:absolute;top:0;left:0;right:0;height:10px;z-index:4;background:repeating-linear-gradient(-45deg,var(--borde-1) 0 16px,var(--papel) 16px 22px,var(--borde-2) 22px 38px,var(--papel) 38px 44px)}
+/* ============ FIN: PORTADA ============ */
+
+/* ---------- Botón principal ---------- */
+.boton{position:relative;display:inline-flex;align-items:center;gap:.7rem;min-height:3.25rem;padding:.85rem 1.6rem;background:var(--cta);color:var(--cta-texto);font-weight:600;font-stretch:92%;letter-spacing:.02em;text-decoration:none;border:0;border-radius:2px;cursor:pointer;transition:background-color var(--t-hover) var(--ease),scale .18s var(--ease)}
+.boton svg{width:1.25rem;height:auto;transition:translate var(--t-hover) var(--ease)}
+.boton:hover{background:var(--cta-hover)}
+.boton:hover svg{translate:.25rem 0}
+.boton:active{scale:.96}
+
+/* ---------- Controles de la muestra ---------- */
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding:1.1rem var(--margen);border-block:1px solid var(--filete);background:var(--fondo-2);font-size:.875rem}
+.controles__grupo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.controles__etq{color:var(--texto-2)}
+.chip{min-height:2.75rem;padding:.4rem .95rem;background:transparent;border:1px solid var(--filete);border-radius:2px;cursor:pointer;transition:border-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.chip:hover{border-color:var(--texto-2)}
+.chip[aria-pressed="true"]{border-color:var(--texto);background:var(--texto);color:var(--fondo)}
+.controles__aviso{flex-basis:100%;margin:0;color:var(--texto-2);font-size:.8125rem}
+.controles__aviso[hidden]{display:none}
+
+/* ---------- Secciones ---------- */
+.sec{padding:var(--sec) var(--margen) 0;max-width:76rem;margin:0 auto}
+.sec__titulo{font-family:var(--f-serif);font-weight:400;font-size:var(--t-h2);line-height:1.08;letter-spacing:-.01em;margin:0 0 1rem;text-wrap:balance}
+.sec__intro{margin:0 0 clamp(1.75rem,1rem + 2vw,2.5rem);max-width:58ch;color:var(--texto-2)}
+
+/* ============ INICIO: NOMBRES ============ */
+.nombres{display:grid;gap:1.75rem}
+.nombre{display:grid;gap:1rem;align-content:start}
+.nombre__placa{--ink:var(--tinta);display:flex;align-items:center;gap:1rem;padding:1.15rem 1.2rem;background:var(--papel);color:var(--ink)}
+.nombre__placa svg{width:3.5rem;height:auto;flex:none}
+.nombre__palabra{display:block;margin:0;font-weight:400;font-family:var(--f-grab);font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);letter-spacing:.06em;line-height:1}
+.nombre__lema{display:block;margin-top:.4rem;font-size:.75rem;font-stretch:78%;letter-spacing:.18em;text-transform:uppercase}
+.nombre--via .nombre__placa{--ink:var(--grabado)}
+.nombre--redondo .nombre__placa{--ink:var(--matasellos)}
+.nombre__placa--centro{justify-content:center;min-height:9.5rem}
+.nombre__placa .sello-redondo{width:7.5rem;height:auto}
+.nombre__placa .icono-gloz{width:6rem;height:auto}
+.nombre p b{color:var(--texto);font-weight:600}
+.nombre p{margin:0;color:var(--texto-2);max-width:52ch}
+.nombre__datos{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0;padding-top:.8rem;border-top:1px solid var(--filete);font-size:.875rem}
+.nombre__datos dt{color:var(--texto-2);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem;padding-top:.15rem}
+.nombre__datos dd{margin:0}
+.recomiendo{justify-self:start;display:inline-block;padding:.1rem .5rem;border:1px solid var(--acento-texto);color:var(--acento-texto);font-family:var(--f-sans);font-size:.75rem;font-stretch:85%;letter-spacing:.12em;text-transform:uppercase;}
+@media (min-width:900px){
+  .nombres{grid-template-columns:1.3fr 1fr 1fr;gap:2.25rem;align-items:start}
+  .nombre--via .nombre__placa{padding:2.6rem 2rem}
+  .nombre--via .nombre__placa svg{width:5rem}
+  .nombre--via .nombre__palabra{font-size:clamp(2.25rem,1.6rem + 1.6vw,3.25rem)}
+}
+/* ============ FIN: NOMBRES ============ */
+
+/* ============ INICIO: COLOR ============ */
+.paleta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem;margin:0;padding:0;list-style:none}
+.color{display:grid;gap:.55rem;align-content:start}
+.color__muestra{--r:3.5px;--s:10px;aspect-ratio:2/1;background:var(--c)}
+[data-fondo="azul"] .color--aereo .color__muestra,[data-fondo="cafetal"] .color--verde .color__muestra{outline:1px solid var(--texto-2);outline-offset:-6px}
+.color b{font-weight:600;font-size:.9375rem;line-height:1.3}
+.color code{font-family:var(--f-sans);font-stretch:80%;letter-spacing:.06em;font-size:.8125rem;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.color p{margin:0;font-size:.875rem;color:var(--texto-2);line-height:1.45}
+@media (min-width:700px){.paleta{grid-template-columns:repeat(3,minmax(0,1fr))}.color__muestra{aspect-ratio:5/4}}
+@media (min-width:700px){.paleta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+.banda{margin-top:3.5rem}
+.banda h3{margin:0 0 .4rem;font-family:var(--f-serif);font-weight:400;font-size:var(--t-h3)}
+.banda>p{margin:0 0 1.25rem;color:var(--texto-2);max-width:56ch}
+.banda__tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.banda__tira li{display:flex;flex-direction:column;gap:.5rem;font-size:.75rem;font-stretch:82%;letter-spacing:.04em;line-height:1.25;color:var(--texto-2)}
+.banda__tira li::before{content:"";height:3.25rem;background:var(--c)}
+@media (max-width:699px){
+  .banda__tira{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
+  .banda__tira li{flex-direction:row;align-items:center;gap:.7rem;font-size:.8125rem}
+  .banda__tira li::before{width:2.75rem;height:1.5rem;flex:none}
+}
+/* ============ FIN: COLOR ============ */
+
+/* ============ INICIO: LETRA ============ */
+.prueba{background:var(--papel);color:var(--tinta);padding:clamp(1.5rem,1rem + 3vw,3.5rem);display:grid;gap:clamp(1.4rem,1rem + 1.5vw,2rem)}
+.prueba__fila{display:grid;gap:.5rem;align-content:start}
+.prueba__rol{font-size:.75rem;font-stretch:82%;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+.prueba__grab{text-transform:uppercase;font-family:var(--f-grab);font-size:clamp(2.75rem,1.8rem + 4.4vw,5.25rem);line-height:1;letter-spacing:.05em}
+.prueba__serif{font-family:var(--f-serif);font-size:clamp(1.75rem,1.3rem + 2vw,2.75rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.prueba__notas{font-family:var(--f-serif);font-style:italic;font-size:clamp(1.25rem,1.1rem + .7vw,1.6rem);color:var(--cereza)}
+.prueba__cuerpo{max-width:60ch;margin:0}
+.prueba__ficha{font-stretch:72%;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums;font-size:.9375rem;border-block:1px solid rgba(42,26,18,.35);padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+@media (min-width:900px){.prueba{grid-template-columns:1fr 1fr;column-gap:4rem}.prueba__fila--ancha{grid-column:1/-1}}
+/* ============ FIN: LETRA ============ */
+
+/* ============ INICIO: PIEZAS ============ */
+.piezas{list-style:none;margin:0;padding:0;border-top:1px solid var(--filete)}
+.pieza{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:1rem;align-items:start;padding:1.4rem 0;border-bottom:1px solid var(--filete)}
+.pieza__dibujo{display:flex;align-items:center;justify-content:center;min-height:6.75rem;background:var(--fondo-2);padding:.75rem;overflow:hidden}
+@media (min-width:900px){.pieza__dibujo{min-height:9.5rem;padding:1.5rem}}
+.pieza h3{margin:0 0 .35rem;font-family:var(--f-serif);font-weight:400;font-size:var(--t-h3)}
+.pieza p{margin:0;color:var(--texto-2);max-width:50ch}
+.pieza .chip{margin-top:.8rem}
+.pieza p{font-size:.9375rem}
+@media (min-width:900px){.pieza{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem;align-items:center;padding:2rem 0}.pieza p{font-size:inherit}}
+
+.sobre{width:min(100%,22rem);aspect-ratio:2.2/1;padding:9px;background:repeating-linear-gradient(-45deg,var(--borde-1) 0 12px,var(--papel) 12px 17px,var(--borde-2) 17px 29px,var(--papel) 29px 34px)}
+.sobre span{display:block;height:100%;background:var(--papel)}
+.dentado{--r:5px;--s:14px;width:min(100%,22rem);height:clamp(3.5rem,8vw,5.5rem);background:var(--papel)}
+.mini-matasellos{width:min(100%,18rem);background:var(--papel);padding:.35rem .5rem}
+.mini-matasellos svg{width:100%;height:auto;color:var(--matasellos);overflow:visible}
+.densidad{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;width:min(100%,22rem)}
+.densidad span{aspect-ratio:1;background:repeating-linear-gradient(180deg,var(--grabado) 0 var(--w),var(--papel) var(--w) var(--g))}
+.denominacion{display:flex;align-items:baseline;gap:.6rem;color:var(--texto)}
+.denominacion{flex-direction:column;align-items:center;gap:.2rem;margin:0}
+.denominacion b{font-family:var(--f-grab);font-weight:400;font-size:clamp(2.1rem,1rem + 4.5vw,5rem);line-height:1;letter-spacing:.02em}
+.denominacion span{font-stretch:75%;letter-spacing:.24em;text-transform:uppercase;font-size:.75rem;color:var(--texto-2)}
+/* ============ FIN: PIEZAS ============ */
+
+/* ============ INICIO: BOTÓN Y FICHA ============ */
+.demo{display:grid;gap:2.5rem}
+.demo__nota{margin:0;color:var(--texto-2);max-width:42ch}
+.ficha__boton{margin-top:1.25rem;width:100%;justify-content:space-between}
+.ficha{position:relative;width:100%;max-width:27rem;justify-self:center;background:var(--papel);color:var(--tinta);padding:1.6rem 1.5rem 1.5rem}
+.ficha__banda{height:.5rem;background:var(--p-amarillo);margin:0 0 1.1rem}
+.ficha__lote{font-stretch:78%;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;color:var(--tinta-2)}
+.ficha h3{margin:.4rem 0 .2rem;font-family:var(--f-serif);font-weight:400;font-size:1.6rem;line-height:1.15;max-width:12ch}
+.ficha__finca{margin:0 0 1rem;font-size:.875rem;color:var(--tinta-2)}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid rgba(42,26,18,.3)}
+.ficha dt,.ficha dd{padding:.45rem 0;border-bottom:1px solid rgba(42,26,18,.3);font-size:.875rem}
+.ficha dt{font-stretch:80%;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;color:var(--tinta-2);padding-right:1rem;padding-top:.6rem}
+.ficha dd{margin:0;font-variant-numeric:tabular-nums}
+.ficha__notas{margin:1rem 0 .2rem;font-family:var(--f-serif);font-style:italic;font-size:1.2rem;color:var(--cereza)}
+.ficha__pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;margin-top:1rem;font-variant-numeric:tabular-nums}
+.ficha__precio{font-weight:600;font-size:1.125rem}
+.ficha__aviso{font-size:.75rem;color:var(--tinta-2)}
+.ficha__sello{position:absolute;top:2.4rem;right:.6rem;width:7.5rem;color:var(--matasellos);mix-blend-mode:multiply;overflow:visible}
+@media (min-width:900px){.densidad{grid-template-columns:repeat(5,1fr)}.denominacion{flex-direction:row;align-items:baseline;gap:.6rem}.demo{grid-template-columns:1fr 1fr;align-items:center}}
+/* ============ FIN: BOTÓN Y FICHA ============ */
+
+.pie{margin-top:var(--sec);padding:2rem var(--margen) 2.5rem;border-top:1px solid var(--filete);color:var(--texto-2);font-size:.8125rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+.pie p{margin:0;max-width:62ch}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important}
+}
+
+/* el sello redondo toma la letra elegida */
+.sr-texto{font-family:var(--f-grab)}
+/* una palabra del titular nunca se parte entre líneas */
+.marca__nombre .palabra{white-space:nowrap}

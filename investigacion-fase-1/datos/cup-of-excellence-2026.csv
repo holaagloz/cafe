@@ -1,0 +1,31 @@
+categoria,puesto,puntaje,finca,productor,proceso,variedad,region,peso_lb,subasta_usd_lb,comprador
+Lavado,1,91.36,Río Blanco,Alejandra Cordero Solano,Washed,Java,Los Santos,529.10,200.10,Enwan Coffee
+Lavado,2,91.32,El Roble,Victor Hugo Romero Madrigal,Washed,Geisha,Los Santos,595.24,80.00,Ecofarm Coffee (China) y otros
+Lavado,3,90.67,El Cedro – Hacienda San Isidro Labrador,Johel Monge Naranjo,Washed,Geisha,Los Santos,529.10,60.50,CHG y otros
+Lavado,4,88.89,David,Jose Jaime Cardenas Rojas,Washed,San Roque Línea Típica,Valle Occidental,1058.21,51.10,Thevillage SA
+Lavado,5,88.89,La Bandera,Diego Hidalgo Umaña,Washed,Geisha,Los Santos,727.52,35.90,Brew92 Cafe & Roastery
+Lavado,6,88.83,Santa Teresa,Roger Ureña Hidalgo,Washed,Geisha,Los Santos,529.10,35.60,Takamura Coffee Roasters y Shrub Coffee
+Lavado,7,88.72,La Casita De La Esperanza,Francisco Echandi Gurdian,Washed,San Roque Línea Típica,Valle Occidental,562.17,27.10,honu Kato Coffee
+Lavado,8,88.56,Leoncio,Manuel Antonio Barrantes Zuñiga,Washed,San Roque Línea Típica,Valle Occidental,496.04,24.60,GSC International
+Honey/Natural,1,91.06,Las Nubes,Alex Ureña Marín,Honey,Geisha,Los Santos,529.10,95.00,Enwan Coffee
+Honey/Natural,2,90.89,Don Cayito,Luis Ricardo Calderón Madrigal,Honey,Geisha,Los Santos,562.17,52.20,Ecofarm Coffee para Lagooon Coffee
+Honey/Natural,3,90.61,Río Blanco,Alejandra Cordero Solano,Honey,Geisha,Los Santos,496.04,48.60,C&B Coffee Roasters
+Honey/Natural,4,89.44,FCJ Volcán Azul,Alejo Castro Kahle,Honey,SL28 Línea Borbón,Valle Occidental,562.17,35.30,INSEASON y otros
+Honey/Natural,5,89.39,Quebrada Grande,María Lourdes Castillo Umaña,Honey,SL28 Línea Borbón,Los Santos,529.10,25.80,Supremo Coffee
+Honey/Natural,6,89.33,La Fila,Elizabeth Navarro Picado,Honey,Geisha,Los Santos,760.59,30.10,Ecofarm Coffee para MAMEHOLI
+Honey/Natural,7,89.22,Finca Matilde,Mariela Zamora Barrantes,Natural,San Roque Línea Típica,Valle Occidental,529.10,23.70,Black Sip Coffee Roasters
+Honey/Natural,8,89.06,El Cusuco,Diego Hidalgo Umaña,Natural,Geisha,Los Santos,595.24,35.00,Breehant Roastery
+Honey/Natural,9,88.89,Finca 45° V,Solsiré Solís Cordero,Natural,Catuaí,Los Santos,496.04,29.80,ORO Roasters
+Honey/Natural,10,88.78,El Cola Roja,Senel Campos Valverde,Natural,Geisha,Pérez Zeledón (Brunca),529.10,25.60,30 Wet Company
+Honey/Natural,11,88.78,La Planada,Manuel Antonio Barrantes Zuñiga,Natural,San Roque Línea Típica,Valle Occidental,496.04,24.60,Brew92 Cafe & Roastery
+Honey/Natural,12,88.44,Finca El Centro,Francisco Mena Vilchez,Natural,Caturra,Valle Occidental,529.10,24.80,Truth Roastery
+Experimental,1,91.06,Las Margaritas Veintiséis,Emmanuel Solís Porras,Experimental,Geisha,Los Santos,462.98,110.40–110.50,IngenuityCoffee / Yusen Commercial
+Experimental,2,90.72,El Entronque,Luis Felipe Monge Gamboa,Experimental,Geisha,Los Santos,760.59,44.00,NOZY Coffee / Tysons & Company
+Experimental,3,90.22,Don Darío – Hacienda San Isidro Labrador,Matías Monge Leiva,Experimental,Geisha,Los Santos,529.10,50.30,Sensel Coffee
+Experimental,4,90.00,La Isabela,San Cristóbal del Llano,Experimental,Geisha,Valle Occidental,595.24,41.20,INSEASON y otros
+Experimental,5,89.44,La Esmeralda A&M,Ivan Daniel Gutierrez Ureña,Experimental,Geisha,Los Santos,529.10,32.50,Taresso Artisan Coffee Roasters
+Experimental,6,89.39,Emanuel,Jose Jaime Cardenas Rojas,Experimental,San Roque Línea Típica,Valle Occidental,892.86,24.20,Brew92 Cafe & Roastery
+Experimental,7,89.39,Finca Voo,Café Solís & Cordero,Experimental,Catuaí,Los Santos,496.04,37.10,L.TONE
+Experimental,8,89.22,Finca Los Robles,Bernabe Aguilera Gonzalez,Experimental,San Roque Línea Típica,Valle Occidental,529.10,21.90,Savaya Coffee
+Experimental,9,89.11,El Cola Roja,Senel Campos Valverde,Experimental,Geisha,Pérez Zeledón (Brunca),529.10,36.10,IngenuityCoffee
+Experimental,10,88.83,Mystic Hills,Andres Felipe Ospina Ramirez,Experimental,Híbrido,Los Santos,562.17,27.10,Fadie Sasaguri Roastery

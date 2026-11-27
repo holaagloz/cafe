@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas del Café Tico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: informe de una columna con mapa topográfico en la portada; datos en mono, como una ficha de catación. */
+:root{
+  --paper:#F1F4F1; --panel:#E6ECE7; --ink:#16201B; --muted:#56635C; --line:#CBD5CE;
+  --leaf:#2D5B44; --cherry:#A31D35; --honey:#B9781A; --mist:#DCE5DF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#111714; --panel:#18211C; --ink:#E4EBE6; --muted:#9BA8A0; --line:#2B3731;
+  --leaf:#74B392; --cherry:#E8667A; --honey:#E2A64A; --mist:#1E2923; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111714; --panel:#18211C; --ink:#E4EBE6; --muted:#9BA8A0; --line:#2B3731;
+  --leaf:#74B392; --cherry:#E8667A; --honey:#E2A64A; --mist:#1E2923; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:var(--leaf);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font:600 .74rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cherry)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* Portada */
+.hero{position:relative;padding-block:3.5rem 3rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--cherry)}
+.hero .lede{font-size:1.18rem;margin-top:1.2rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.6rem;font:400 .8rem/1.4 var(--mono);color:var(--muted)}
+.topo{width:100%;aspect-ratio:1/1;max-width:100%;display:block}
+.brief{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chip{font:600 .75rem/1 var(--mono);padding:.5rem .7rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--paper);border-block:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+nav.toc ul{list-style:none;margin:0 auto;padding:.7rem 0;display:flex;gap:1.3rem;overflow-x:auto;max-width:1120px;scrollbar-width:none}
+nav.toc a{font:600 .78rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover{color:var(--ink)}
+
+section{padding-block:4rem;border-bottom:1px solid var(--line);scroll-margin-top:3.2rem}
+.head{display:grid;gap:.8rem;margin-bottom:2rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem}
+.cols>*{min-width:0}
+.stack{display:grid;gap:1rem;align-content:start}
+
+/* Hallazgos */
+.findings{display:grid;gap:0;counter-reset:f;border-top:1px solid var(--line)}
+.finding{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--line)}
+.finding::before{counter-increment:f;content:counter(f,decimal-leading-zero);font:600 .9rem/1.6 var(--mono);color:var(--cherry)}
+.finding strong{font-family:var(--display);font-weight:700;font-size:1.1rem;display:block;margin-bottom:.2rem}
+.verdict{margin-top:2rem;padding:1.6rem;background:var(--leaf);color:var(--paper);border-radius:4px;display:grid;gap:.6rem}
+.verdict .eyebrow{color:var(--paper)}
+.verdict p{font-size:1.08rem}
+
+/* Cifras */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fig{background:var(--paper);padding:1.2rem 1.1rem;display:grid;gap:.35rem;align-content:start}
+.fig b{font:700 1.9rem/1 var(--display);letter-spacing:-.02em}
+.fig span{font-size:.9rem;color:var(--muted);line-height:1.4}
+.fig small{font:400 .76rem/1.3 var(--mono);color:var(--muted)}
+.alert{border-left:3px solid var(--cherry);padding:.2rem 0 .2rem 1.1rem;display:grid;gap:.5rem}
+
+/* Tablas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem .85rem;border-bottom:1px solid var(--line)}
+th{font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{font-family:var(--display);font-weight:700}
+.tag{display:inline-block;font:600 .74rem/1 var(--mono);padding:.3rem .45rem;border-radius:3px;background:var(--mist);color:var(--ink);margin:.1rem .2rem .1rem 0;white-space:nowrap}
+.tag.hot{background:var(--cherry);color:var(--paper)}
+
+/* Gráficos */
+.chart{border:1px solid var(--line);border-radius:4px;padding:1.2rem;background:var(--panel)}
+.chart svg{width:100%;height:auto;display:block}
+.chart-wrap{overflow-x:auto}
+.chart-wrap svg{min-width:600px}
+.chart figcaption{font-size:.85rem;color:var(--muted);margin-top:.8rem;max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font:400 .75rem/1 var(--mono);color:var(--muted);margin-bottom:.8rem}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:.4rem;vertical-align:-1px;border-radius:2px}
+svg text{font-family:var(--mono);fill:var(--muted);font-size:12px}
+svg .lbl{fill:var(--ink);font-family:var(--display);font-weight:700;font-size:13px}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .solid{fill:var(--leaf)}
+svg .approx{fill:var(--mist);stroke:var(--leaf);stroke-width:1.2;stroke-dasharray:4 3}
+svg .accent{fill:var(--cherry)}
+svg .honey{fill:var(--honey)}
+svg .val{fill:var(--ink);font-weight:600}
+
+/* Procesos */
+.honey-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.honey-scale div{padding:1rem .9rem;display:grid;gap:.3rem;min-height:9rem;align-content:end}
+.honey-scale b{font:700 1rem/1.1 var(--display)}
+.honey-scale span{font-size:.82rem;line-height:1.35}
+.h1{background:#F4EBD3;color:#3A2A0C}.h2{background:#E7B94A;color:#2E1F05}.h3{background:#B5462A;color:#FFF3EC}.h4{background:#3B1A12;color:#F6E2D8}
+.proc{display:grid;gap:.4rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.proc .eyebrow{color:var(--muted)}
+
+/* Moodboard */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.board figure{margin:0;display:grid;gap:.6rem;align-content:start;min-width:0}
+.board img{width:100%;height:auto;display:block;border-radius:3px;border:1px solid var(--line);background:var(--panel)}
+.board figcaption{font-size:.88rem;line-height:1.45}
+.board figcaption b{font-family:var(--display);display:block;font-size:1rem}
+.board .src{font:400 .76rem/1.3 var(--mono);color:var(--muted);display:block;margin-top:.2rem}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.cliches{display:flex;flex-wrap:wrap;gap:.5rem}
+.cliches span{font:600 .78rem/1 var(--mono);padding:.55rem .7rem;border:1px dashed var(--cherry);color:var(--cherry);border-radius:3px;text-decoration:line-through;text-decoration-thickness:1px}
+.terr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.terr div{padding:1.1rem;border:1px solid var(--line);border-radius:4px;display:grid;gap:.4rem;align-content:start}
+.terr b{font-family:var(--display);font-size:1.05rem}
+
+ol.next{margin:0;padding-left:1.3rem;display:grid;gap:.6rem;max-width:72ch}
+.sources{columns:2 320px;column-gap:2rem;font-size:.85rem;margin:0;padding-left:1.1rem}
+.sources li{break-inside:avoid;margin-bottom:.45rem}
+footer{padding-block:2.5rem;font:400 .78rem/1.5 var(--mono);color:var(--muted)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-block:2.2rem 2rem}
+  .topo{max-width:380px;margin:0 auto}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s2,.s3,.s4{grid-column:span 2}
+  .honey-scale{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs,.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .cols4{grid-template-columns:1fr} }
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.cols4>*{min-width:0}
+@media (prefers-reduced-motion:no-preference){ .topo{animation:fade .9s ease-out both} @keyframes fade{from{opacity:.35}to{opacity:1}} }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Fase 1 · Investigación de mercado · 27 nov 2026</p>
+      <h1>Atlas del <em>café tico</em></h1>
+      <p class="lede">Lo que hay que saber del mercado, las regiones, los procesos y la competencia antes de diseñar una marca de microlotes premium hecha en Costa Rica.</p>
+      <div class="brief">
+        <span class="chip">Posición: premium / microlotes</span>
+        <span class="chip">Mercado: Costa Rica + turistas</span>
+        <span class="chip">Región: por elegir</span>
+      </div>
+      <div class="meta"><span>40+ fuentes consultadas</span><span>Datos oficiales ICAFE ciclo 2026-27</span><span>Resultados Cup of Excellence 2026</span></div>
+    </div>
+    <canvas class="topo" id="topo" aria-label="Mapa topográfico ilustrativo con curvas de nivel de 1.200 a 2.000 msnm" role="img"></canvas>
+  </header>
+</div>
+
+<nav class="toc" aria-label="Secciones">
+  <ul>
+    <li><a href="#resumen">Resumen</a></li>
+    <li><a href="#sector">Sector</a></li>
+    <li><a href="#regiones">Regiones</a></li>
+    <li><a href="#coe">Cup of Excellence</a></li>
+    <li><a href="#procesos">Procesos y variedades</a></li>
+    <li><a href="#tueste">Tueste</a></li>
+    <li><a href="#competencia">Competencia</a></li>
+    <li><a href="#turistas">Turistas</a></li>
+    <li><a href="#moodboard">Moodboard</a></li>
+    <li><a href="#siguientes">Siguientes pasos</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="resumen">
+  <div class="head"><p class="eyebrow">Resumen ejecutivo</p><h2>Seis hallazgos que cambian cómo construir la marca</h2></div>
+  <div class="findings">
+    <div class="finding"><div><strong>La altura es el argumento de calidad de Costa Rica.</strong><p>Los Santos (Tarrazú) ganó 18 de los 30 lugares del Cup of Excellence 2026, y West Valley 10. Los lotes premiados vienen de fincas entre 1.500 y 2.000 msnm. La altitud es un dato que el consumidor entiende y que se puede volver lenguaje visual.</p></div></div>
+    <div class="finding"><div><strong>El Geisha manda en el segmento alto.</strong><p>16 de los 30 lotes premiados en 2026 son Geisha. El lote ganador (Río Blanco, Java lavado, 91,36 pts) se subastó a US$200,10/lb. Casi todos los compradores son de Asia.</p></div></div>
+    <div class="finding"><div><strong>El especialidad local está fragmentado y con comunidades pequeñas.</strong><p>Las marcas locales más fuertes en Instagram rondan 9k–16k seguidores. Nadie domina el segmento de microlotes premium para el consumidor tico; hay espacio para una marca con autoridad de origen.</p></div></div>
+    <div class="finding"><div><strong>Precio: hay un techo de referencia claro.</strong><p>El tope local observado es Café Meraki con ₡5.500–5.900 por 125 g (≈₡4.400–4.720 por 100 g). Britt en supermercado está en ₡3.208/100 g y el especialidad de supermercado en ₡1.868/100 g. Un microlote premium cabe por encima de Britt y al nivel de Meraki.</p></div></div>
+    <div class="finding"><div><strong>El turista compra Britt por falta de alternativa visible.</strong><p>2,69 millones de turistas llegaron por avión en 2025 y gastaron en promedio US$1.848. Las guías de viaje recomiendan Britt y 1820 y dicen "pedí Tarrazú". El regalo premium, bilingüe y trazable casi no existe.</p></div></div>
+    <div class="finding"><div><strong>2026 es un año difícil para el productor, y eso abre puertas.</strong><p>El colón fuerte y la caída del precio en Nueva York recortaron cerca de 30% el ingreso del productor. Un comprador local que pague primas por calidad y cuente la historia del productor es un aliado atractivo para micro-beneficios.</p></div></div>
+  </div>
+  <div class="verdict">
+    <p class="eyebrow">Recomendación preliminar</p>
+    <p><b>Anclar la marca en Los Santos (Tarrazú), con foco en fincas de 1.700–2.000 msnm en Dota y León Cortés</b>, y abrir una línea de rotación con West Valley (Villa Sarchí, SL28, naturales) para variedad. Tarrazú es el nombre que el turista ya conoce y el que más premia el jurado internacional. El riesgo es que también es la región más concurrida y cara; la diferenciación tiene que venir de la altitud extrema, el productor y el proceso, no del nombre de la región.</p>
+  </div>
+</section>
+
+<section id="sector">
+  <div class="head"><p class="eyebrow">El sector en cifras</p><h2>Un origen pequeño, caro de producir y muy regulado</h2>
+  <p>Datos oficiales del ICAFE para el ciclo 2026-27, consumo interno y turismo. Las cifras de consumo per cápita varían según la fuente, así que se muestra el rango.</p></div>
+  <div class="figs">
+    <div class="fig"><b class="mono">82.539</b><span>hectáreas de café en 47 cantones</span><small>ICAFE 2026-27</small></div>
+    <div class="fig"><b class="mono">24.000</b><span>productores (eran ~50.000 hace una década)</span><small>ICAFE · Coffee Review</small></div>
+    <div class="fig"><b class="mono">310</b><span>beneficios, la mayoría micro-beneficios</span><small>ICAFE 2026-27</small></div>
+    <div class="fig"><b class="mono">46</b><span>tostadores registrados en el país</span><small>ICAFE 2026-27</small></div>
+    <div class="fig"><b class="mono">1,59 M</b><span>sacos de 60 kg de café oro; previsión 1,89 M</span><small>ICAFE 2026-27</small></div>
+    <div class="fig"><b class="mono">#14</b><span>productor mundial por volumen</span><small>ICAFE</small></div>
+    <div class="fig"><b class="mono">4,2–5,6 kg</b><span>consumo anual por persona en Costa Rica</span><small>OIC / ICAFE / CRHoy</small></div>
+    <div class="fig"><b class="mono">US$67,5 M</b><span>ventas al consumo nacional, cosecha 2024/25</span><small>CRHoy · ICAFE</small></div>
+  </div>
+  <div class="cols" style="margin-top:2.2rem">
+    <div class="alert">
+      <p class="eyebrow">Contexto 2026</p>
+      <p>La cosecha 2025-26 fue la más baja en 55 años (−12%). El arábica en Nueva York cayó de US$440 a US$290 por quintal entre octubre de 2025 y abril de 2026, y el dólar bajó a ~₡455. El ICAFE advierte además por El Niño. El resultado: ingresos del productor ~30% menores.</p>
+    </div>
+    <div class="stack">
+      <p class="eyebrow" style="color:var(--leaf)">Qué significa para la marca</p>
+      <p>Costa Rica no compite por precio: su costo de producción está entre los más altos del mundo. La marca debe vender precisión, trazabilidad y origen. El mercado interno pasó de 11,5% a 15% de la comercialización entre 2021-22 y 2022-23, y el consumo joven se mueve hacia bebidas frías y sin azúcar (Kantar 2025).</p>
+    </div>
+  </div>
+</section>
+
+<section id="regiones">
+  <div class="head"><p class="eyebrow">Las 8 regiones del ICAFE</p><h2>Dónde nace cada perfil de taza</h2>
+  <p>La altitud es la variable que más ordena la calidad: arriba de 1.200 m, sobre suelos volcánicos, el grano madura lento, es más denso y tiene más acidez y aroma. Por debajo de 1.000 m el café es más liviano.</p></div>
+  <figure class="chart">
+    <div class="legend"><span><i style="background:var(--leaf)"></i>Rango confirmado por varias fuentes</span><span><i style="background:var(--mist);outline:1px dashed var(--leaf)"></i>Rango aproximado, verificar con ICAFE</span><span><i style="background:var(--cherry);border-radius:50%;width:10px"></i>Lotes en el Cup of Excellence 2026</span></div>
+    <div class="chart-wrap"><svg id="altChart" viewBox="0 0 760 340" role="img" aria-label="Rangos de altitud por región cafetalera"></svg></div>
+    <figcaption>Altitud de cultivo en metros sobre el nivel del mar. Tarrazú se extiende a 2.000 m según lotes vendidos hoy (Typica a 1.950 msnm en Taste Pura Vida; Geisha Bocanegra a 2.000 msnm en Copey de Dota).</figcaption>
+  </figure>
+  <div class="tbl" style="margin-top:2rem">
+    <table>
+      <thead><tr><th>Región</th><th>Zona</th><th>Altitud</th><th>Cosecha</th><th>Perfil de taza</th><th>Para la marca</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tarrazú / Los Santos</b></td><td>Tarrazú, Dota, León Cortés</td><td class="num">1.200–2.000 m</td><td class="num">nov–mar</td><td>Acidez brillante y cítrica, chocolate, naranja, cuerpo estructurado. La más consistente año a año.</td><td><span class="tag hot">CoE 18/30</span><span class="tag">más conocida</span><span class="tag">más cara</span></td></tr>
+        <tr><td><b>West Valley</b></td><td>Naranjo, Grecia, Sarchí, Palmares</td><td class="num">700–1.700 m</td><td class="num">≈ nov–feb</td><td>Durazno, naranja, miel, vainilla; cuerpo medio. Cuna del Villa Sarchí; fuerte en naturales y SL28.</td><td><span class="tag hot">CoE 10/30</span><span class="tag">innovación en procesos</span></td></tr>
+        <tr><td><b>Valle Central</b></td><td>Heredia, Alajuela, San José (Poás, Barva)</td><td class="num">≈ 900–1.600 m</td><td class="num">nov–mar</td><td>Balanceado, chocolate y fruta, aroma a miel. Zona de Britt, Doka y Hacienda Sonora.</td><td><span class="tag">tours y turismo</span></td></tr>
+        <tr><td><b>Tres Ríos</b></td><td>Al este de San José, faldas del Irazú</td><td class="num">≈ 1.200–1.650 m</td><td class="num">por confirmar</td><td>Acidez delicada y equilibrada; apodada "el Burdeos de Costa Rica".</td><td><span class="tag">historia</span><span class="tag">área en retroceso</span></td></tr>
+        <tr><td><b>Orosi</b></td><td>Valle de Orosi, Cartago</td><td class="num">1.000–1.400 m</td><td class="num">ago–feb</td><td>Suave y balanceado, clima húmedo y muy verde.</td><td><span class="tag">paisaje</span></td></tr>
+        <tr><td><b>Turrialba</b></td><td>Faldas del volcán Turrialba</td><td class="num">≈ 600–1.400 m</td><td class="num">por confirmar</td><td>Acidez suave, cuerpo ligero, aroma delicado. Hacienda Aquiares (Centroamericano, fermentaciones).</td><td><span class="tag">sostenibilidad</span></td></tr>
+        <tr><td><b>Brunca</b></td><td>Pérez Zeledón, Coto Brus</td><td class="num">600–1.700 m</td><td class="num">ago/sep–feb</td><td>Cítrico, de suave a muy dulce. Geishas en ascenso (El Cola Roja, Corazón de Jesús).</td><td><span class="tag hot">CoE 2/30</span><span class="tag">descubrimiento</span><span class="tag">mejor precio</span></td></tr>
+        <tr><td><b>Guanacaste</b></td><td>Nicoya, Hojancha, faldas de cordilleras</td><td class="num">≈ 600–1.300 m</td><td class="num">por confirmar</td><td>Cuerpo suave, acidez ligera. Zona turística de playa; ahí está Nativo Coffee Roasters.</td><td><span class="tag">puerta turística</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:.9rem">≈ = cifra de referencia general que no se pudo confirmar con dos fuentes en esta fase. La página de regiones del ICAFE no publica el detalle por región en texto; conviene pedirlo directamente.</p>
+</section>
+
+<section id="coe">
+  <div class="head"><p class="eyebrow">Cup of Excellence Costa Rica 2026</p><h2>Qué premia el jurado internacional</h2>
+  <p>30 lotes premiados en tres categorías: lavado tradicional, honey y natural, y experimental. Todos superan 88 puntos. Es el mejor termómetro de qué región, variedad y proceso tienen hoy más prestigio.</p></div>
+  <figure class="chart">
+    <div class="chart-wrap"><svg id="coeChart" viewBox="0 0 760 250" role="img" aria-label="Lotes premiados por región y por variedad"></svg></div>
+    <figcaption>Conteo propio sobre la tabla oficial de la Alliance for Coffee Excellence (30 lotes; los lotes 1A/1B se cuentan una vez).</figcaption>
+  </figure>
+  <div class="tbl" style="margin-top:2rem">
+    <table>
+      <thead><tr><th>Categoría</th><th>Ganador</th><th>Productor</th><th>Variedad · región</th><th>Puntaje</th><th>Subasta</th></tr></thead>
+      <tbody>
+        <tr><td>Lavado</td><td><b>Río Blanco</b></td><td>Alejandra Cordero Solano</td><td>Java · Los Santos</td><td class="num">91,36</td><td class="num">US$200,10/lb</td></tr>
+        <tr><td>Honey / Natural</td><td><b>Las Nubes</b></td><td>Alex Ureña Marín</td><td>Geisha honey · Los Santos</td><td class="num">91,06</td><td class="num">US$95,00/lb</td></tr>
+        <tr><td>Experimental</td><td><b>Las Margaritas Veintiséis</b></td><td>Emmanuel Solís Porras</td><td>Geisha · Los Santos</td><td class="num">91,06</td><td class="num">US$110,50/lb</td></tr>
+        <tr><td>Lavado #3</td><td><b>El Cedro, Hacienda San Isidro Labrador</b></td><td>Johel Monge Naranjo</td><td>Geisha · Los Santos</td><td class="num">90,67</td><td class="num">US$60,50/lb</td></tr>
+        <tr><td>Honey #4</td><td><b>FCJ Volcán Azul</b></td><td>Alejo Castro Kahle</td><td>SL28 · West Valley</td><td class="num">89,44</td><td class="num">US$35,30/lb</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cols" style="margin-top:2rem">
+    <p><b>Señal útil:</b> la familia Monge (Hacienda San Isidro Labrador) ya vende en el mercado local. Taste Pura Vida ofrece su Typica Miel de 1.950 msnm a ₡12.500. Los productores premiados son accesibles para un tostador tico.</p>
+    <p><b>Otras fincas de referencia:</b> Don Mayo (Tarrazú, ganador CoE 2020), Las Lajas y Volcán Azul (West Valley, pioneros en honey y natural), La Candelilla (primer micro-beneficio independiente, 2000), Monte Copey y Hacienda Sonora (Poás).</p>
+  </div>
+</section>
+
+<section id="procesos">
+  <div class="head"><p class="eyebrow">Procesos y variedades</p><h2>La revolución de los micro-beneficios</h2>
+  <p>Desde 2000, cuando La Candelilla abrió el primer micro-beneficio independiente en Tarrazú, las familias procesan su propio café, separan lotes y experimentan. Esa es la base de la oferta de microlotes que hoy define a Costa Rica.</p></div>
+  <div class="cols4">
+    <div class="proc"><p class="eyebrow">Lavado</p><h3>Claridad</h3><p>Se retira toda la pulpa y el mucílago antes de secar. Taza limpia y cristalina; expresa mejor la altitud y la región.</p></div>
+    <div class="proc"><p class="eyebrow">Honey / miel</p><h3>La firma tica</h3><p>Se seca el grano con parte del mucílago. Se popularizó tras las restricciones de agua de 2008. Más dulzor y cuerpo que el lavado.</p></div>
+    <div class="proc"><p class="eyebrow">Natural</p><h3>Fruta</h3><p>La cereza entera se seca al sol en camas elevadas. Notas de frutos rojos y fruta madura, más intensas.</p></div>
+    <div class="proc"><p class="eyebrow">Anaeróbico y experimental</p><h3>Fermentación controlada</h3><p>Fermentación sin oxígeno en tanques cerrados (16–72 h), maceración carbónica, "flower culture". Bien hecho da notas de hibisco y fruta de hueso; mal hecho, notas alcohólicas.</p></div>
+  </div>
+  <p class="eyebrow" style="margin:2.4rem 0 .8rem">Escala honey: más mucílago, secado más lento, más fruta</p>
+  <div class="honey-scale">
+    <div class="h1"><b>White honey</b><span>Casi todo el mucílago retirado. Cercano al lavado.</span></div>
+    <div class="h2"><b>Yellow honey</b><span>Poco mucílago, secado rápido. Dulce y limpio.</span></div>
+    <div class="h3"><b>Red honey</b><span>Más mucílago, secado más lento. Cuerpo y fruta roja.</span></div>
+    <div class="h4"><b>Black honey</b><span>Máximo mucílago, secado lento y a la sombra. El más intenso.</span></div>
+  </div>
+  <p class="small muted" style="margin-top:.7rem">Los colores son una referencia gráfica de la escala que usan los productores, no una medición.</p>
+
+  <div class="tbl" style="margin-top:2.6rem">
+    <table>
+      <thead><tr><th>Variedad</th><th>Qué es</th><th>Peso en el mercado</th></tr></thead>
+      <tbody>
+        <tr><td><b>Caturra y Catuaí</b></td><td>Mutación de Bourbon y su cruce; productivas, de porte bajo.</td><td>Más del 90% de lo sembrado en el país (PROCOMER).</td></tr>
+        <tr><td><b>Geisha</b></td><td>Variedad etíope muy floral; exige altura y cuidado.</td><td>16 de 30 lotes del CoE 2026. Precio premium.</td></tr>
+        <tr><td><b>San Roque Línea Típica</b></td><td>Selección de línea Typica.</td><td>7 lotes del CoE 2026, casi todos de West Valley.</td></tr>
+        <tr><td><b>Villa Sarchí</b></td><td>Mutación de Bourbon nacida en Sarchí (West Valley).</td><td>Variedad con identidad 100% tica: buen argumento de marca.</td></tr>
+        <tr><td><b>SL28, Java, Typica, Centroamericano (H1), Obatá, Milenio, ET-40</b></td><td>Variedades de nicho e híbridos resistentes a la roya.</td><td>Diferenciación en microlotes (Meraki y Taste ya las ofrecen).</td></tr>
+        <tr><td><b>Robusta</b></td><td>Otra especie de café.</td><td>Prohibida de 1988 a 2018; hoy permitida solo en zonas bajas bajo control del ICAFE. Irrelevante para una marca premium.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tueste">
+  <div class="head"><p class="eyebrow">Tueste</p><h2>Educar al paladar tico sin perderlo</h2>
+  <p>Es costumbre endulzar el café con una a tres cucharadas, y persiste la idea de que el buen café es oscuro y pesado. El café de especialidad va en otra dirección: más dulce de por sí, con notas de caramelo, miel y tapa de dulce. No hay encuestas públicas que midan la preferencia de tueste del tico; esto debe validarse con catas.</p></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tueste</th><th>Qué resalta</th><th>Método ideal</th><th>Papel en la marca</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claro</b></td><td>Acidez, florales, origen y proceso. Ideal para Geisha y lavados de altura.</td><td>V60, Chemex, Kalita</td><td>Microlotes y ediciones limitadas</td></tr>
+        <tr><td><b>Medio</b></td><td>Equilibrio de dulzor, acidez y cuerpo; notas de caramelo y chocolate.</td><td>Chorreador, prensa, filtro, espresso</td><td>Línea principal: puente para el consumidor tico</td></tr>
+        <tr><td><b>Medio-oscuro</b></td><td>Cuerpo, chocolate amargo; acidez baja.</td><td>Espresso, moka, bebidas con leche</td><td>Opcional para cafeterías y oficinas</td></tr>
+        <tr><td><b>Oscuro</b></td><td>Amargor y tostado; tapa el origen.</td><td>Café con azúcar o leche</td><td>Evitar: contradice el posicionamiento</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1.4rem"><b>Sugerencia:</b> dos rutas de tueste por lote, "filtro" (claro-medio) y "chorreador/espresso" (medio), con el método recomendado impreso en la bolsa. El chorreador es además un objeto icónico para el turista y un buen complemento de regalo.</p>
+</section>
+
+<section id="competencia">
+  <div class="head"><p class="eyebrow">Competencia local</p><h2>Quién vende especialidad en Costa Rica</h2>
+  <p>Precios tomados de las tiendas en línea y del supermercado el 27 de noviembre de 2026, normalizados a colones por 100 g. Seguidores de Instagram tomados del perfil público ese mismo día.</p></div>
+  <figure class="chart">
+    <div class="chart-wrap"><svg id="priceChart" viewBox="0 0 760 270" role="img" aria-label="Precio por 100 gramos de café en grano en Costa Rica"></svg></div>
+    <figcaption>Colones por 100 g de café en grano. La franja clara de Meraki muestra su rango (₡5.500–5.900 por 125 g). Taste Pura Vida: Hacienda Tobosi, 250 g.</figcaption>
+  </figure>
+  <div class="tbl" style="margin-top:2rem">
+    <table>
+      <thead><tr><th>Marca</th><th>Tipo · ubicación</th><th>Oferta y propuesta</th><th>Precio</th><th>Instagram</th><th>Lección</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cafeoteca</b></td><td>Cafetería-biblioteca · Barrio Escalante</td><td>Mejor cafetería tica del ranking 100 Best NCAC 2026 (#14). 25+ cafés de las 8 regiones; bolsas de 300 g por región.</td><td class="num">s/d</td><td class="num">no encontrado</td><td>Ya tiene el concepto "las 8 regiones". No competir en ese terreno.</td></tr>
+        <tr><td><b>Taste Pura Vida</b></td><td>Tienda y cafetería · San Joaquín de Flores, Heredia</td><td>#96 en el ranking. Club mensual, Discovery Box, quiz "Encontrá tu café", fichas de perfil sensorial.</td><td class="num">₡6.900 / 250 g<br>₡12.500 microlote</td><td class="num">9,2k</td><td>Referente en e-commerce: educa y recomienda.</td></tr>
+        <tr><td><b>Café Meraki</b></td><td>Tostaduría y cafetería · Sabana Norte</td><td>Línea Meraki Origins de microlotes de 125 g. Talleres, equipos, envío gratis desde ₡19.000. Precios en ₡ y US$.</td><td class="num">₡5.500–5.900 / 125 g</td><td class="num">3,0k</td><td>Formato de 125 g para probar; precio alto aceptado.</td></tr>
+        <tr><td><b>Klika Coffee</b></td><td>Cafetería · Los Yoses</td><td>Marca ilustrada, música y vinilos, abierta tarde. Activa en TikTok.</td><td class="num">s/d</td><td class="num">14k</td><td>La comunidad se construye con estilo de vida, no solo con café.</td></tr>
+        <tr><td><b>Café La Mancha</b></td><td>Cafetería · Edificio Steinvorth, centro</td><td>Espacio histórico, talleres de barismo, web en español e inglés.</td><td class="num">s/d</td><td class="num">16k</td><td>Talleres = contenido + ingreso + lealtad.</td></tr>
+        <tr><td><b>Nativo · Buena Vida · Donde Su</b></td><td>Tostadores-cafetería · Nicoya, San José, Moravia</td><td>En el ranking 2026 (#29, #41, #83). Buena Vida: 100% café con certificación regenerativa.</td><td class="num">s/d</td><td class="num">no verificado</td><td>La sostenibilidad verificable ya es un diferenciador real.</td></tr>
+        <tr><td><b>Hacienda Doka</b></td><td>Finca, tour y tienda · Sabanilla, Alajuela</td><td>Tour de café, mariposario, restaurante. Tienda en USD con envío a EE.UU.</td><td class="num">USD</td><td class="num">12k</td><td>El turista que hace el tour compra después en línea.</td></tr>
+        <tr><td><b>Café Britt</b></td><td>Marca masiva premium · Heredia</td><td>Líder del souvenir y del aeropuerto; tour original del país.</td><td class="num">₡8.020 / 250 g</td><td class="num">no leído</td><td>El rival real en turistas: está en todas partes.</td></tr>
+        <tr><td><b>La Cumbre Especialidad</b></td><td>Supermercado</td><td>Tarrazú Red Honey en grano.</td><td class="num">₡6.350 / 340 g</td><td class="num">—</td><td>El "especialidad" masivo ya existe y es barato.</td></tr>
+        <tr><td><b>Café 1820</b></td><td>Marca masiva</td><td>Café tradicional de supermercado.</td><td class="num">₡3.500 / 340 g</td><td class="num">—</td><td>Piso del mercado.</td></tr>
+        <tr><td><b>Don Mayo · Monte Copey</b></td><td>Productores con marca propia · Tarrazú, Dota</td><td>Don Mayo tiene cafetería en Heredia; Monte Copey, micro-beneficio con empaque cuidado.</td><td class="num">s/d</td><td class="num">5,1k · 0,2k</td><td>Posibles proveedores o aliados, no solo competidores.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cols" style="margin-top:2rem">
+    <div class="stack"><h3>Lo que todos hacen</h3><p>Fichas con productor, variedad, proceso y notas; envíos nacionales; WhatsApp como canal de venta; talleres de barismo.</p></div>
+    <div class="stack"><h3>Lo que casi nadie hace</h3><p>Una marca de microlotes con identidad visual fuerte y consistente, formato de regalo premium bilingüe, trazabilidad con QR hasta la finca, y contenido en video del origen pensado para TikTok y Reels.</p></div>
+  </div>
+</section>
+
+<section id="turistas">
+  <div class="head"><p class="eyebrow">El segmento turista</p><h2>2,69 millones de visitantes que se llevan café a casa</h2></div>
+  <div class="figs">
+    <div class="fig"><b class="mono">2,69 M</b><span>llegadas por avión en 2025 (+1%)</span><small>ICT</small></div>
+    <div class="fig"><b class="mono">US$1.848</b><span>gasto promedio por turista aéreo</span><small>ICT · Canatur</small></div>
+    <div class="fig"><b class="mono">10,3</b><span>noches de estadía promedio, la más baja desde 2006</span><small>ICT</small></div>
+    <div class="fig"><b class="mono">80%</b><span>de los visitantes de un tour de café en temporada alta son extranjeros</span><small>El Financiero</small></div>
+  </div>
+  <div class="cols" style="margin-top:2rem">
+    <div class="stack"><h3>Cómo compra hoy</h3><p>Las guías recomiendan Britt y 1820 como souvenir, en aeropuerto y supermercado, y aconsejan pedir Tarrazú. También dicen que el mejor café solo se consigue en las fincas. El chorreador aparece como regalo complementario.</p></div>
+    <div class="stack"><h3>Qué necesita</h3><p>Formato liviano para la maleta (250 g o menos), empaque que funcione como regalo, todo en español e inglés, precio en US$ además de ₡, y una historia de origen fácil de contar en casa.</p></div>
+    <div class="stack"><h3>Herramientas a favor</h3><p>El ICAFE ya opera un sistema de QR de trazabilidad (cafedecostarica.com). La licencia de marca país <i>esencial COSTA RICA</i> para producto dura 60 meses y evalúa excelencia, sostenibilidad, progreso social, innovación y origen.</p></div>
+  </div>
+</section>
+
+<section id="moodboard">
+  <div class="head"><p class="eyebrow">Moodboard de referencias</p><h2>Lo que ya se ve en el mercado</h2>
+  <p>Referencias para la fase 2 (logo, color, tipografía). Son trabajos de otras marcas: sirven para entender códigos del sector, no para copiarlos.</p></div>
+  <div class="board">
+    <figure class="s4"><img src="img/pack-cafeoteca-1.jpg" alt="Línea de bolsas Cafeoteca de colores con nombre de región" width="1400" height="929"><figcaption><b>Cafeoteca: un color por región</b>Sistema que escala: cada región tiene su paleta y formas orgánicas; ficha negra con beneficio, productores, variedad, proceso y notas. "Café como cultura".<span class="src">Pupila Estudio + Hopeful Outsiders · SCA Coffee Design Awards 2025</span></figcaption></figure>
+    <figure class="s2"><img src="img/pack-cafeoteca-2.jpg" alt="Bolsas Cafeoteca sobre fondo amarillo con fichas técnicas" width="934" height="1400"><figcaption><b>La ficha técnica como elemento gráfico</b>Los datos del lote se vuelven parte del diseño.<span class="src">SCA Coffee Design Awards</span></figcaption></figure>
+    <figure class="s2"><img src="img/pack-montecopey-1.jpg" alt="Bolsas blancas Monte Copey con sello plateado" width="788" height="1400"><figcaption><b>Monte Copey: blanco y foil plata</b>Sello en relieve, patrón lineal metálico. Premium sobrio.<span class="src">SCA Coffee Design Awards 2025</span></figcaption></figure>
+    <figure class="s2"><img src="img/pack-montecopey-2.jpg" alt="Detalle de bolsa Monte Copey con curvas de nivel y etiqueta de altitud" width="1400" height="1400"><figcaption><b>Curvas de nivel con altitud</b>La base de la bolsa es un mapa topográfico (1.800–2.000 m). La tira-etiqueta da altura, variedad, proceso y notas. Territorio muy afín a nuestra recomendación.<span class="src">SCA Coffee Design Awards 2025</span></figcaption></figure>
+    <figure class="s2"><img src="img/pack-bocanegra.jpg" alt="Latas negras con dorado Geisha Bocanegra edición limitada" width="1400" height="817"><figcaption><b>Bocanegra: la lata como objeto de regalo</b>Negro y dorado, patrón geométrico, "edición limitada", Geisha de 2.000 msnm en Copey de Dota.<span class="src">Pupila Estudio · The Dieline</span></figcaption></figure>
+    <figure class="s3"><img src="img/web-tastepuravida.jpg" alt="Web de Taste Pura Vida con foto de montaña con neblina" width="1400" height="875"><figcaption><b>Taste Pura Vida: neblina y serif</b>Foto de paisaje cafetalero oscuro, serif elegante, sellos de premios a la vista. Club y quiz en el menú.<span class="src">tastepuravida.com</span></figcaption></figure>
+    <figure class="s3"><img src="img/web-meraki.jpg" alt="Web de Café Meraki con granos en la tostadora" width="1400" height="875"><figcaption><b>Café Meraki: el tostador como protagonista</b>Turquesa como color de marca, selector ₡/US$ visible (útil para turistas), WhatsApp flotante.<span class="src">cafemerakicr.com</span></figcaption></figure>
+    <figure class="s2"><img src="img/web-klika.jpg" alt="Web de Klika con tipografía gruesa e ilustración" width="1400" height="875"><figcaption><b>Klika: tipografía e ilustración</b>Personalidad urbana y lúdica. Muestra cuánto pesa el estilo de vida.<span class="src">klikacoffee.com</span></figcaption></figure>
+    <figure class="s2"><img src="img/web-doka.jpg" alt="Web de Hacienda Doka con maquinaria antigua de beneficio" width="1400" height="875"><figcaption><b>Doka: herencia y maquinaria</b>Verde oliva, beneficio histórico, descuentos escalonados en USD.<span class="src">dokaestate.com</span></figcaption></figure>
+    <figure class="s2"><img src="img/web-lamancha.jpg" alt="Web de Café La Mancha con cerezas de café maduras" width="1400" height="875"><figcaption><b>La Mancha: la cereza roja</b>La foto de cereza madura es el recurso más repetido del sector.<span class="src">cafelamanchacr.com</span></figcaption></figure>
+  </div>
+
+  <div class="cols" style="margin-top:3rem">
+    <div class="stack">
+      <h3>Clichés a evitar</h3>
+      <p>Aparecen en la mayoría de las marcas y souvenirs; no diferencian.</p>
+      <div class="cliches"><span>perezoso</span><span>tucán</span><span>carreta pintada</span><span>"Pura Vida"</span><span>saco de yute</span><span>grano marrón genérico</span><span>bandera tica</span><span>cereza roja en primer plano</span></div>
+    </div>
+    <div class="stack">
+      <h3>Territorios con potencial</h3>
+      <div class="terr">
+        <div><b>Altitud y topografía</b><p class="small">Curvas de nivel, msnm como dato héroe. Encaja con lo que premia el jurado.</p></div>
+        <div><b>Neblina y bosque nuboso</b><p class="small">Las fincas de 1.900 m viven entre nubes. Paleta fría y atmosférica.</p></div>
+        <div><b>El micro-beneficio</b><p class="small">Camas africanas, tanques, manos del productor. Oficio y precisión.</p></div>
+        <div><b>El color del proceso</b><p class="small">La escala honey como sistema de color de la línea.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="siguientes">
+  <div class="head"><p class="eyebrow">Antes de pasar a la fase 2</p><h2>Siguientes pasos y lo que falta verificar</h2></div>
+  <div class="cols">
+    <div class="stack">
+      <h3>Decisiones para el equipo</h3>
+      <ol class="next">
+        <li>Confirmar la región ancla (recomendado: Los Santos/Tarrazú, fincas de 1.700–2.000 msnm).</li>
+        <li>Definir el modelo de abastecimiento: comprar lotes verdes a 2–3 micro-beneficios y tostar, o aliarse con un tostador existente al inicio.</li>
+        <li>Fijar el rango de precio objetivo: ₡4.000–5.500 por 100 g para microlotes; formato de 250 g para regalo y de 125 g para degustación.</li>
+        <li>Decidir si se busca la licencia esencial COSTA RICA y certificaciones (bajo en emisiones NAMA, regenerativa).</li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Trabajo de campo sugerido</h3>
+      <ol class="next">
+        <li>Catar muestras de 6–10 microlotes de Tarrazú, West Valley y Brunca para comparar.</li>
+        <li>Visitar 3 micro-beneficios (por ejemplo Don Mayo, San Isidro Labrador, Volcán Azul) y fotografiar el origen.</li>
+        <li>Entrevistar a 10 turistas en San José o el aeropuerto sobre qué café compran y por qué.</li>
+        <li>Pedir al ICAFE la ficha oficial de altitud y cosecha por región, y el informe SEPSA 2025 de consumo.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="alert" style="margin-top:2.4rem">
+    <p class="eyebrow">Limitaciones de esta fase</p>
+    <p>Las altitudes de Valle Central, Tres Ríos, Turrialba y Guanacaste son aproximadas. La web de Café Britt bloqueó el acceso automatizado y no se leyeron sus precios en línea (se usó el precio de supermercado). No se encontraron las cuentas de Instagram de Cafeoteca, Nativo, Buena Vida ni Donde Su; algunos usuarios probados pertenecían a otras marcas y se descartaron. Los precios cambian; son una foto del 27 de noviembre de 2026. No hubo entrevistas ni catas.</p>
+  </div>
+</section>
+
+<section id="fuentes" style="border-bottom:0">
+  <div class="head"><p class="eyebrow">Fuentes</p><h2>De dónde sale cada dato</h2></div>
+  <ul class="sources">
+    <li><a href="https://allianceforcoffeeexcellence.org/costa-rica-2026/" target="_blank" rel="noopener">Alliance for Coffee Excellence: Costa Rica 2026 (resultados y subasta)</a></li>
+    <li><a href="https://www.gcrmag.com/costa-rica-cup-of-excellence-2026-sees-30-winners/" target="_blank" rel="noopener">Global Coffee Report: CoE 2026, 30 ganadores</a></li>
+    <li><a href="https://allianceforcoffeeexcellence.org/costa-rica-2025/" target="_blank" rel="noopener">ACE: Costa Rica 2025</a></li>
+    <li><a href="https://www.cafedecostarica.com/" target="_blank" rel="noopener">Café de Costa Rica (ICAFE): cifras del sector 2026-27</a></li>
+    <li><a href="https://www.icafe.cr/nuestro-cafe/regiones-cafetaleras/index.php" target="_blank" rel="noopener">ICAFE: Regiones cafetaleras</a></li>
+    <li><a href="https://www.coffeereview.com/costa-rica-coffee-2025/" target="_blank" rel="noopener">Coffee Review: Costa Rica Coffee 2025</a></li>
+    <li><a href="https://www.cafebritt.com/blogs/journey-to-origin/8-costa-rican-coffee-regions" target="_blank" rel="noopener">Café Britt: 8 regiones cafetaleras</a></li>
+    <li><a href="https://blog.1stincoffee.com/costa-ricas-coffee-growing-regions/" target="_blank" rel="noopener">1st in Coffee: regiones de Costa Rica</a></li>
+    <li><a href="https://ineffablecoffee.com/en/blogs/origin-monographics/cafe-de-costa-rica" target="_blank" rel="noopener">Ineffable Coffee: monografía Costa Rica</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Coffee_production_in_Costa_Rica" target="_blank" rel="noopener">Wikipedia: Coffee production in Costa Rica</a></li>
+    <li><a href="https://www.cafeimports.com/europe/costa-rica" target="_blank" rel="noopener">Café Imports: origen Costa Rica</a></li>
+    <li><a href="https://blog.bluebottlecoffee.com/posts/costa-rica-an-origin-of-micromills" target="_blank" rel="noopener">Blue Bottle: Costa Rica, origen de micro-beneficios</a></li>
+    <li><a href="https://www.baristamagazine.com/hello-honey-look-costa-rican-process-thats-making-coffee-colorful/" target="_blank" rel="noopener">Barista Magazine: el proceso honey</a></li>
+    <li><a href="https://perfectdailygrind.com/2025/01/how-honey-processing-is-evolving-in-specialty-coffee/" target="_blank" rel="noopener">Perfect Daily Grind: evolución del honey (2025)</a></li>
+    <li><a href="https://www.dropcoffee.com/blogs/news/processing-in-costa-rica" target="_blank" rel="noopener">Drop Coffee: procesos en Costa Rica</a></li>
+    <li><a href="https://procomer.com/wp-content/uploads/PRO_OnePagers_CafeOro.pdf" target="_blank" rel="noopener">PROCOMER: ficha café oro</a></li>
+    <li><a href="https://www.nacion.com/economia/agro/productores-podran-sembrar-cafe-robusta-en-zonas/IT7G5AM7SZBXNCVISUVZVTFZLM/story/" target="_blank" rel="noopener">La Nación: robusta en zonas bajas</a></li>
+    <li><a href="https://www.infoagro.go.cr/wp-content/uploads/2025/10/SEPSA-INF-2025-013_Informe_Consumo_Cafe_2025.pdf" target="_blank" rel="noopener">SEPSA/MAG: Informe de consumo de café 2025</a></li>
+    <li><a href="https://crhoy.com/economia/24-000-familias-dependen-de-la-produccion-de-cafe-en-costa-rica/" target="_blank" rel="noopener">CRHoy: 24.000 familias dependen del café</a></li>
+    <li><a href="https://www.nacion.com/economia/consumo/aumenta-comercializacion-de-cafe-tico-para-consumo/HJD4EFPNSBE3ZASCOWOO4ETVYQ/story/" target="_blank" rel="noopener">La Nación: aumenta comercialización para consumo interno</a></li>
+    <li><a href="https://www.elfinancierocr.com/economia-y-politica/cafe-de-especialidad-de-costa-rica-cautiva-el/DTK3MNKQVNCA5GOB5UHXRMU5CA/story/" target="_blank" rel="noopener">El Financiero: el especialidad cautiva al consumidor</a></li>
+    <li><a href="https://ticotimes.net/2026/02/26/costa-rica-coffee-braces-for-lower-payments-and-possible-losses" target="_blank" rel="noopener">Tico Times: el café se prepara para pagos menores (feb 2026)</a></li>
+    <li><a href="https://ticotimes.net/2026/03/13/costa-rican-coffee-growers-face-ruin-as-dollar-drops" target="_blank" rel="noopener">Tico Times: caída del dólar (mar 2026)</a></li>
+    <li><a href="https://ticotimes.net/2026/10/24/costa-rica-coffee-growers-income-down-dollar-455-colones" target="_blank" rel="noopener">Tico Times: ingreso del productor a la baja (oct 2026)</a></li>
+    <li><a href="https://gbm.com/media/noticia/costa-rica-reporta-su-menor-cosecha-de-cafe-en-55-anos/" target="_blank" rel="noopener">GBM: menor cosecha en 55 años</a></li>
+    <li><a href="https://www.teletica.com/amp/nacional/cafetaleros-en-alerta-por-impacto-del-fenomeno-de-el-nino_414835" target="_blank" rel="noopener">Teletica: alerta por El Niño (ago 2026)</a></li>
+    <li><a href="https://www.elfinancierocr.com/negocios/cinco-cafeterias-costarricenses-destacaron-en-el/OA7SXLQ4GFBUHHXCI5FQ2YZJ44/story/" target="_blank" rel="noopener">El Financiero: 5 cafeterías ticas en 100 Best 2026</a></li>
+    <li><a href="https://www.elfinancierocr.com/economia-y-politica/7-consejos-de-dos-baristas-para-tomar-un-mejor/4WKQ5LSCONCL3GTZ5V2D5RGYBY/story/" target="_blank" rel="noopener">El Financiero: consejos de baristas (azúcar y tueste)</a></li>
+    <li><a href="https://elmundo.cr/tendencias/el-consumo-del-cafe-se-transforma-y-se-adapta-a-nuevos-estilos-de-vida-entre-los-costarricenses/" target="_blank" rel="noopener">El Mundo CR: el consumo se transforma (Kantar 2025)</a></li>
+    <li><a href="https://www.nacion.com/economia/agro/un-cafe-de-calidad-superior-es-el-de-especialidad/UEYTQGX4QZERNEYV3RSZXQRPBM/story/" target="_blank" rel="noopener">La Nación: qué es el café de especialidad</a></li>
+    <li><a href="https://cafemerakicr.com/categoria-producto/cafe/meraki-origins/" target="_blank" rel="noopener">Café Meraki: Meraki Origins</a></li>
+    <li><a href="https://tastepuravida.com/" target="_blank" rel="noopener">Taste Pura Vida: tienda</a></li>
+    <li><a href="https://www.tuesto.com/espa%C3%B1ol" target="_blank" rel="noopener">Tuesto: precios</a></li>
+    <li><a href="https://grupoberithcafe.com/" target="_blank" rel="noopener">Grupo Berith Café</a></li>
+    <li><a href="https://www.masxmenos.cr/abarrotes/cafe-te-y-sustitutos/cafe-en-grano" target="_blank" rel="noopener">Masxmenos: café en grano</a></li>
+    <li><a href="https://www.dokaestate.com/" target="_blank" rel="noopener">Hacienda Doka</a></li>
+    <li><a href="https://klikacoffee.com/" target="_blank" rel="noopener">Klika Coffee</a></li>
+    <li><a href="https://cafelamanchacr.com/" target="_blank" rel="noopener">Café La Mancha</a></li>
+    <li><a href="https://observador.cr/cafe-don-mayo-conozca-la-finca-ganadora-de-la-taza-de-la-excelencia/" target="_blank" rel="noopener">Observador: Café Don Mayo</a></li>
+    <li><a href="https://design.sca.coffee/latest/cafeoteca" target="_blank" rel="noopener">SCA Coffee Design Awards: Cafeoteca</a></li>
+    <li><a href="https://design.sca.coffee/latest/monte-copey" target="_blank" rel="noopener">SCA Coffee Design Awards: Monte Copey</a></li>
+    <li><a href="https://thedieline.com/geisha-bocanegra/" target="_blank" rel="noopener">The Dieline: Geisha Bocanegra</a></li>
+    <li><a href="https://www.nacion.com/economia/visitacion-turistica-en-costa-rica-cierra-2025-con/XWCETNHXI5GZRFGWEE7SEXD62Q/story/" target="_blank" rel="noopener">La Nación: visitación turística 2025</a></li>
+    <li><a href="https://www.infobae.com/costa-rica/2026/01/25/el-turismo-europeo-en-costa-rica-impulsa-el-gasto-y-la-permanencia-media-por-visitante/" target="_blank" rel="noopener">Infobae: gasto y estadía 2025</a></li>
+    <li><a href="https://www.elfinancierocr.com/negocios/empresas-que-ofrecen-tours-de-cafe-en-costa-rica-saborean-buenos-resultados/GP7GGERXIJDOZOLOUO72GNZKQ4/story" target="_blank" rel="noopener">El Financiero: tours de café</a></li>
+    <li><a href="https://mytanfeet.com/costa-rica-travel-tips/best-souvenirs-from-costa-rica" target="_blank" rel="noopener">My Tan Feet: souvenirs de Costa Rica</a></li>
+    <li><a href="https://www.esencialcostarica.com/wp-content/uploads/2023/10/PRO-NOR-044-Reglamento-para-el-uso-de-la-Marca-Pais-Costa-Rica.pdf" target="_blank" rel="noopener">esencial COSTA RICA: reglamento de uso</a></li>
+    <li><a href="https://delfino.cr/2025/09/esencial-costa-rica-renueva-y-digitaliza-su-protocolo-de-licenciamiento" target="_blank" rel="noopener">Delfino: esencial renueva su licenciamiento (2025)</a></li>
+    <li>Perfiles públicos de Instagram (@taste.puravida, @cafemerakicr, @klikacoffee, @cafe_lamancha, @haciendadoka, @cafedonmayo, @montecopey, @tuestocafe, @icafecostarica, @cafedecostarica), leídos el 27 nov 2026.</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">Atlas del café tico · Fase 1 de 3: investigación. Siguen identidad visual (fase 2) y tienda en línea (fase 3).</footer>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const el=(tag,attrs,text)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;return n;};
+  const fmt=n=>n.toLocaleString("es-CR").replace(/ /g,".");
+  const dot=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+
+  /* Altitud por región */
+  const regions=[
+    ["Tarrazú / Los Santos",1200,2000,true,18],["West Valley",700,1700,true,10],["Valle Central",900,1600,false,0],
+    ["Tres Ríos",1200,1650,false,0],["Orosi",1000,1400,true,0],["Turrialba",600,1400,false,0],
+    ["Brunca",600,1700,true,2],["Guanacaste",600,1300,false,0]];
+  const A=document.getElementById("altChart");
+  if(A){const L=160,R=690,T=28,row=36,min=400,max=2200;const x=v=>L+(v-min)/(max-min)*(R-L);
+    for(let v=400;v<=2200;v+=200){A.appendChild(el("line",{x1:x(v),x2:x(v),y1:T-8,y2:T+row*regions.length,class:"grid"}));
+      A.appendChild(el("text",{x:x(v),y:T+row*regions.length+18,"text-anchor":"middle"},dot(v)));}
+    A.appendChild(el("text",{x:R,y:T+row*regions.length+34,"text-anchor":"end"},"msnm"));
+    A.appendChild(el("line",{x1:x(1200),x2:x(1200),y1:T-14,y2:T+row*regions.length,stroke:"var(--cherry)","stroke-width":1.2,"stroke-dasharray":"2 3"}));
+    A.appendChild(el("text",{x:x(1200)+6,y:T-6},"1.200 m: inicio de café de altura"));
+    regions.forEach((r,i)=>{const y=T+i*row+6;
+      A.appendChild(el("text",{x:0,y:y+15,class:"lbl"},r[0]));
+      A.appendChild(el("rect",{x:x(r[1]),y:y,width:x(r[2])-x(r[1]),height:20,rx:3,class:r[3]?"solid":"approx"}));
+      if(r[4]){A.appendChild(el("circle",{cx:R+20,cy:y+10,r:Math.max(5,Math.sqrt(r[4])*3),class:"accent"}));
+        A.appendChild(el("text",{x:R+40,y:y+14,class:"val"},r[4]));}
+    });}
+
+  /* CoE 2026 */
+  const C=document.getElementById("coeChart");
+  if(C){const L=150,W=560,total=30;const rows=[
+      ["Por región",[["Los Santos",18,"solid"],["West Valley",10,"honey"],["Brunca",2,"accent"]]],
+      ["Por variedad",[["Geisha",16,"accent"],["San Roque L.T.",7,"solid"],["SL28",2,"honey"],["Catuaí",2,"honey"],["Otras",3,"approx"]]]];
+    rows.forEach((r,i)=>{const y=30+i*100;let cx=L,lastEnd=-1,drop=0;
+      C.appendChild(el("text",{x:0,y:y+22,class:"lbl"},r[0]));
+      r[1].forEach(s=>{const w=s[1]/total*W;
+        C.appendChild(el("rect",{x:cx,y:y,width:Math.max(w-2,1),height:34,rx:2,class:s[2]}));
+        const label=s[0]+" · "+s[1], lw=label.length*7.4;
+        drop=(cx<lastEnd)?(drop?0:28):0;
+        C.appendChild(el("text",{x:cx+2,y:y+54+drop,class:"val"},label));
+        if(!drop) lastEnd=cx+lw;
+        cx+=w;});
+    });
+    C.appendChild(el("text",{x:L+W,y:18,"text-anchor":"end"},"30 lotes premiados"));}
+
+  /* Precio por 100 g */
+  const prices=[["Café 1820",1029,null,"approx"],["Tuesto",1471,null,"approx"],["La Cumbre Especialidad",1868,null,"approx"],
+    ["Taste Pura Vida (Tobosi)",2760,null,"solid"],["Café Britt",3208,null,"honey"],["Café Meraki (microlote)",4400,4720,"accent"]];
+  const P=document.getElementById("priceChart");
+  if(P){const L=200,R=620,T=14,row=38,max=5000;const x=v=>L+v/max*(R-L);
+    for(let v=0;v<=5000;v+=1000){P.appendChild(el("line",{x1:x(v),x2:x(v),y1:T,y2:T+row*prices.length,class:"grid"}));
+      P.appendChild(el("text",{x:x(v),y:T+row*prices.length+18,"text-anchor":"middle"},"₡"+dot(v)));}
+    prices.forEach((p,i)=>{const y=T+i*row+8;
+      P.appendChild(el("text",{x:0,y:y+15,class:"lbl"},p[0]));
+      P.appendChild(el("rect",{x:L,y:y,width:x(p[1])-L,height:20,rx:2,class:p[3]}));
+      let end=p[1];
+      if(p[2]){P.appendChild(el("rect",{x:x(p[1]),y:y,width:x(p[2])-x(p[1]),height:20,rx:2,class:p[3],opacity:.4}));end=p[2];}
+      P.appendChild(el("text",{x:x(end)+8,y:y+15,class:"val"},"₡"+dot(p[1])+(p[2]?"–"+dot(p[2]):"")));
+    });}
+
+  /* Portada: curvas de nivel */
+  const cv=document.getElementById("topo");
+  function draw(){ if(!cv) return;
+    const s=getComputedStyle(document.documentElement);
+    const ink=s.getPropertyValue("--muted").trim(), line=s.getPropertyValue("--line").trim(), red=s.getPropertyValue("--cherry").trim(), leaf=s.getPropertyValue("--leaf").trim();
+    const size=cv.clientWidth||400, dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=size*dpr; cv.height=size*dpr; const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,size,size);
+    const peaks=[{x:.58,y:.42,n:13,b:.035,label:true},{x:.27,y:.72,n:7,b:.03}];
+    peaks.forEach((pk,pi)=>{
+      for(let k=pk.n;k>=1;k--){
+        const r=size*(pk.b*k), ph=k*.37+pi*1.7; g.beginPath();
+        for(let t=0;t<=Math.PI*2+0.01;t+=Math.PI/90){
+          const m=1+.10*Math.sin(3*t+ph)+.06*Math.sin(5*t-ph*.8)+.04*Math.sin(7*t+pi);
+          const px=pk.x*size+Math.cos(t)*r*m*1.08, py=pk.y*size+Math.sin(t)*r*m*.92;
+          t===0?g.moveTo(px,py):g.lineTo(px,py);}
+        g.closePath();
+        const major=k%4===1;
+        g.strokeStyle=major?ink:line; g.lineWidth=major?1.3:.9; g.stroke();
+        if(pk.label && major && k>1){ const alt=2000-(k-1)/4*400, t=Math.PI*1.08;
+          const m=1+.10*Math.sin(3*t+ph)+.06*Math.sin(5*t-ph*.8)+.04*Math.sin(7*t+pi);
+          const lx=pk.x*size+Math.cos(t)*r*m*1.08, ly=pk.y*size+Math.sin(t)*r*m*.92;
+          g.font="500 12px 'JetBrains Mono', monospace"; const tw=g.measureText(dot(alt)+" m").width;
+          g.fillStyle=getComputedStyle(document.body).backgroundColor; g.fillRect(lx-tw/2-3,ly-9,tw+6,14);
+          g.fillStyle=ink; g.textAlign="center"; g.fillText(dot(alt)+" m",lx,ly+2); g.textAlign="start";}
+      }
+    });
+    g.fillStyle=red; g.beginPath(); g.arc(.58*size,.42*size,4.5,0,Math.PI*2); g.fill();
+    g.fillStyle=leaf; g.font="700 13px 'Bricolage Grotesque', sans-serif"; g.textAlign="center"; g.fillText("Copey de Dota · 2.000 m",.58*size,.42*size+22); g.textAlign="start";
+  }
+  draw();
+  let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
+  if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+
+</html>

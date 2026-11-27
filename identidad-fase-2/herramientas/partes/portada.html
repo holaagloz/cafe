@@ -1,0 +1,46 @@
+<!-- ============ INICIO: PORTADA ============ -->
+<section class="portada" data-portada aria-label="Portada del libro de marca">
+  <div class="borde-aereo" aria-hidden="true"></div>
+  <div class="portada__sello" data-camino-desde>
+    <figure class="sello" data-pieza>
+      <svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Sello grabado de Gloz Coffee: la cordillera de Los Santos, lote 01, honey amarillo, a 1.850 metros sobre el nivel del mar">
+        <defs><mask id="dentado-sello" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="600"><rect width="480" height="600" fill="#fff"/><!--PERFORACION--></mask></defs>
+        <rect class="sello__papel" width="480" height="600" mask="url(#dentado-sello)"/>
+        <g data-sello-fijo>
+          <rect class="sello__marco" x="22" y="22" width="436" height="556" stroke-width="1.6"/>
+          <rect class="sello__marco" x="28" y="28" width="424" height="544" stroke-width=".6"/>
+        </g>
+        <text class="sello__marca" x="240" y="74" text-anchor="middle" data-sello-fijo data-nombre-sello>GLOZ COFFEE</text>
+        <text class="sello__sub" x="240" y="96" text-anchor="middle" data-sello-fijo>CAFÉ DE MICROLOTE · COSTA RICA</text>
+        <!--GRABADO-->
+        <g class="grab-cota" transform="translate(40 110)" data-sello-fijo><path d="M167 140v-12" stroke-width="0.7"/><circle cx="167" cy="146" r="1.8"/><text x="171" y="132">1.850</text></g>
+        <rect class="sello__marco" x="40" y="110" width="400" height="300" stroke-width=".9" data-sello-fijo/>
+        <rect class="sello__banda" x="40" y="416" width="400" height="8" data-sello-fijo/>
+        <g data-sello-fijo>
+          <text class="sello__dato" x="44" y="462">TARRAZÚ · DOTA</text>
+          <text class="sello__dato" x="44" y="484">LOTE 01</text>
+          <text class="sello__dato" x="44" y="506">HONEY AMARILLO</text>
+          <text class="sello__dato" x="44" y="528">COSECHA 2026/27</text>
+          <text class="sello__valor" x="438" y="532" text-anchor="end">1850</text>
+          <text class="sello__unidad" x="436" y="556" text-anchor="end">MSNM</text>
+        </g>
+      </svg>
+    </figure>
+    <div class="tira tira--sello" aria-hidden="true"></div>
+    <svg class="matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-matasellos><use href="#matasellos" transform="rotate(-11 135 75)"/></svg>
+  </div>
+  <div class="portada__texto">
+    <h1 class="marca">
+      <svg class="marca__simbolo" viewBox="0 0 124 60" aria-hidden="true" focusable="false"><path d="M4 50 24 30 34 38 52 10 66 32 74 25 86 37H120" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="miter" data-trazo/></svg>
+      <span class="marca__nombre">Gloz Coffee</span>
+    </h1>
+    <p class="portada__emision" data-pieza-texto>Libro de marca · Primera emisión, 2026</p>
+    <p class="portada__frase" data-pieza-texto data-frase>Café de microlote, enviado desde 1.850 metros.</p>
+    <a class="boton" href="{{abrir}}" data-camino-hasta data-pieza-boton>Abrir el libro
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 10h15M12 4.5 17.5 10 12 15.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </a>
+<!--INDICE-->
+  </div>
+  <svg class="camino" aria-hidden="true" focusable="false"><path/></svg>
+</section>
+<!-- ============ FIN: PORTADA ============ -->

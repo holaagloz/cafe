@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T12:00:00Z",
+  "title": "Design System: Gloz Coffee",
+  "extensions": {
+    "colorMeta": {
+      "aereo": { "role": "primary", "displayName": "Azul vía aérea", "canonical": "#2B4592", "tonalRamp": ["#020726","#12214D","#293E78","#415DA6","#617FCB","#88A3E6","#B0C8FF","#DBEEFF"] },
+      "aereo-bloque": { "role": "primary", "displayName": "Azul bloque", "canonical": "#243B83", "tonalRamp": ["#030824","#14224B","#2A3E75","#435DA2","#637FC8","#89A3E3","#B2C8FE","#DCEEFF"] },
+      "filete": { "role": "neutral", "displayName": "Filete", "canonical": "#5567A6", "tonalRamp": ["#050820","#192244","#323F6C","#4D5D97","#6D7FBB","#92A3D8","#B9C8F4","#E1EEFF"] },
+      "papel": { "role": "neutral", "displayName": "Papel goma", "canonical": "#EDE3CC", "tonalRamp": ["#0E0B04","#29251A","#484133","#69604E","#8A826E","#ACA493","#CFC9BA","#F3EEE3"] },
+      "texto-2": { "role": "neutral", "displayName": "Texto secundario", "canonical": "#C9CFE6", "tonalRamp": ["#090B12","#22242F","#3E4150","#5C6073","#7C8195","#A0A4B5","#C5C8D7","#EBEEFA"] },
+      "tinta": { "role": "neutral", "displayName": "Tinta espresso", "canonical": "#2A1A12", "tonalRamp": ["#100906","#2D221D","#4D3E38","#6F5D54","#917E74","#B2A199","#D4C6BF","#F7ECE6"] },
+      "tinta-2": { "role": "neutral", "displayName": "Tinta espresso suave", "canonical": "#5E4A3B", "tonalRamp": ["#110905","#2E221A","#4E3F33","#705D4F","#927E6F","#B3A194","#D5C6BB","#F8ECE3"] },
+      "correo": { "role": "neutral", "displayName": "Tinta de correo", "canonical": "#16224A", "tonalRamp": ["#050A1B","#1B243D","#354162","#50608A","#7081AD","#95A4CB","#BCC9EA","#E4EEFF"] },
+      "honey": { "role": "secondary", "displayName": "Ámbar honey", "canonical": "#C9842B", "tonalRamp": ["#1B0400","#3E1A00","#643500","#8D5100","#B17320","#CF995C","#EEC08E","#FFE7C1"] },
+      "honey-claro": { "role": "secondary", "displayName": "Ámbar honey en pantalla", "canonical": "#DDA04F", "tonalRamp": ["#1A0500","#3B1C00","#603700","#885400","#AC7629","#CA9B60","#E9C192","#FFE9C3"] },
+      "honey-hover": { "role": "secondary", "displayName": "Ámbar hover", "canonical": "#E8B66E", "tonalRamp": ["#170700","#381F00","#5B3A00","#81580C","#A57937","#C49E68","#E3C498","#FFEAC8"] },
+      "acento-texto": { "role": "secondary", "displayName": "Ámbar texto", "canonical": "#E7B56A", "tonalRamp": ["#170700","#381F00","#5B3A00","#825805","#A57934","#C49E66","#E4C496","#FFEAC7"] },
+      "cereza": { "role": "tertiary", "displayName": "Rojo matasellos", "canonical": "#9E2B25", "tonalRamp": ["#220000","#4A0706","#74201B","#A23931","#C95C51","#E6877B","#FFB1A6","#FFDCD3"] },
+      "verde": { "role": "cafetal", "displayName": "Verde cafeto", "canonical": "#1A5226", "tonalRamp": ["#001002","#0D2D13","#244C2B","#3D6F44","#5E9164","#86B28B","#B0D4B4","#DBF7DE"] },
+      "grano": { "role": "cafetal", "displayName": "Grano tostado", "canonical": "#5A3422", "tonalRamp": ["#150702","#351F14","#583A2C","#7D5745","#A07865","#C09C8C","#E0C2B4","#FFE9DE"] },
+      "grano-tinta": { "role": "cafetal", "displayName": "Grano tinta", "canonical": "#6A3B23", "tonalRamp": ["#170601","#381D0F","#5C3826","#82543E","#A6755E","#C59A86","#E5C0AF","#FFE8DA"] },
+      "cereza-madura": { "role": "cafetal", "displayName": "Cereza madura", "canonical": "#C71926", "tonalRamp": ["#290000","#540000","#82000C","#B41621","#DD4544","#F97871","#FFA79E","#FFD5CD"] },
+      "pintona": { "role": "cafetal", "displayName": "Cereza pintona", "canonical": "#F4B740", "tonalRamp": ["#1A0500","#3C1D00","#613800","#885500","#AC7700","#CB9D49","#E9C382","#FFEAB8"] },
+      "cafetal-filete": { "role": "cafetal", "displayName": "Filete cafetal", "canonical": "#3E7547", "tonalRamp": ["#001002","#0D2D13","#244C2B","#3C6F44","#5E9165","#86B28B","#B0D4B4","#DBF8DE"] },
+      "cafetal-texto-2": { "role": "cafetal", "displayName": "Texto secundario cafetal", "canonical": "#D3E2C6", "tonalRamp": ["#080D05","#21281A","#3C4634","#5A664F","#7B8770","#9EA995","#C3CDBB","#EAF1E4"] },
+      "cafetal-cta-texto": { "role": "cafetal", "displayName": "Texto de botón cafetal", "canonical": "#3A1F12", "tonalRamp": ["#140704","#332019","#553B32","#79584D","#9C796D","#BC9D92","#DDC3BA","#FFE9E2"] },
+      "proceso-lavado": { "role": "process", "displayName": "Lavado", "canonical": "#8FA39C", "tonalRamp": ["#060D0B","#1D2824","#384541","#546660","#758781","#9AA9A4","#BFCDC8","#E7F1ED"] },
+      "proceso-honey-blanco": { "role": "process", "displayName": "Honey blanco", "canonical": "#E9DDB0", "tonalRamp": ["#0F0B00","#2B250E","#4A4224","#6B613C","#8D825C","#AEA584","#D1C9AE","#F4EFD9"] },
+      "proceso-honey-amarillo": { "role": "process", "displayName": "Honey amarillo", "canonical": "#E2B23F", "tonalRamp": ["#180700","#381F00","#5C3B00","#825900","#A57B00","#C4A04E","#E3C586","#FFECBB"] },
+      "proceso-honey-rojo": { "role": "process", "displayName": "Honey rojo", "canonical": "#B5432F", "tonalRamp": ["#220000","#490801","#742113","#A23A28","#C85D49","#E68875","#FFB2A1","#FFDDCF"] },
+      "proceso-honey-negro": { "role": "process", "displayName": "Honey negro", "canonical": "#4B2B20", "tonalRamp": ["#140704","#332019","#553B32","#79584D","#9C796D","#BC9D92","#DDC3BA","#FFE9E2"] },
+      "proceso-natural": { "role": "process", "displayName": "Natural", "canonical": "#7A2C3F", "tonalRamp": ["#1C0107","#40141E","#672C39","#914656","#B66776","#D48F9A","#F2B7C0","#FFE0E7"] },
+      "proceso-anaerobico": { "role": "process", "displayName": "Anaeróbico", "canonical": "#3D3F7A", "tonalRamp": ["#08081F","#1F2142","#3A3D6A","#575B94","#777CB8","#9BA0D5","#C0C6F2","#E7ECFF"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Castoro Titling)", "purpose": "Brand name on the cover, logo lockups and stamp captions. Always uppercase and tracked." },
+      "denomination": { "displayName": "Denomination", "purpose": "The altitude as stamp value; the only large figure." },
+      "headline": { "displayName": "Headline (Castoro)", "purpose": "Section titles, first element of each section, no label above." },
+      "title": { "displayName": "Title (Castoro)", "purpose": "Sub-sections, lots, elements and voice traits." },
+      "notes": { "displayName": "Notes (Castoro italic)", "purpose": "Cover phrase and tasting notes; cereza on paper." },
+      "body": { "displayName": "Body (Archivo)", "purpose": "Running text, 52-60ch maximum." },
+      "label": { "displayName": "Label (Archivo condensed)", "purpose": "Uppercase annotation of a datum: definition terms, captions, index status, lot codes. Never a kicker." },
+      "data": { "displayName": "Data (Archivo 72%, tabular)", "purpose": "Tasting sheet strip, altitude, price and weight figures." },
+      "alternate-didona": { "displayName": "Bodoni Moda (alternate)", "purpose": "Replaces both serif roles only via the sample sheet's type toggle." }
+    },
+    "shadows": [
+      { "name": "sello-pagina", "value": "drop-shadow(0 12px 16px rgba(8,14,40,.45)) drop-shadow(0 1px 2px rgba(8,14,40,.45))", "purpose": "Filter on the large cover stamp; follows the perforated silhouette." },
+      { "name": "sello-chico", "value": "drop-shadow(0 8px 12px rgba(8,14,40,.45))", "purpose": "Filter on lot, postal, shop and post stamps." },
+      { "name": "objeto", "value": "0 10px 16px rgba(10,15,30,.24)", "purpose": "Box base and lid, postcard, phone, post, sticker, business card." },
+      { "name": "bolsa", "value": "0 10px 16px rgba(22,34,74,.22)", "purpose": "Coffee bag on the paper packaging table." },
+      { "name": "objeto-abierto", "value": "0 4px 8px rgba(10,15,30,.2)", "purpose": "Gift box lid once opened." },
+      { "name": "sello-cafetal", "value": "drop-shadow(0 12px 16px rgba(6,24,10,.5))", "purpose": "Stamp shadow inside the Cafetal theme." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.25,1,.5,1)", "purpose": "power3.out: entrances, hovers, bar slide." },
+      { "name": "ease-io", "value": "cubic-bezier(.76,0,.24,1)", "purpose": "power3.inOut: panels, box lid, perforation row draw." },
+      { "name": "t-hover", "value": "0.45s", "purpose": "Hover and state transitions." },
+      { "name": "reveal", "value": "0.9s, stagger 0.06s, 24px travel", "purpose": "Scroll-in entrances (GSAP token M)." },
+      { "name": "matasellos", "value": "0.24s power4.in, from 1.45-1.5x scale", "purpose": "Cancellation strike." },
+      { "name": "pop", "value": "back.out(1.4)", "purpose": "Small elastic pops." },
+      { "name": "lenis-lerp", "value": "0.09", "purpose": "Smooth scroll." },
+      { "name": "firma", "value": "about 3.3s", "purpose": "Cover signature: stroke draws, hatching fills, cancellation strikes, flight line reaches the button. Tap skips." },
+      { "name": "press", "value": "scale .96, 0.18s", "purpose": "Button active state." }
+    ],
+    "breakpoints": [
+      { "name": "bar-compact", "value": "440px" },
+      { "name": "box-vertical", "value": "520px" },
+      { "name": "md", "value": "700px" },
+      { "name": "lg", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Boton principal",
+      "kind": "button",
+      "refersTo": "boton",
+      "description": "Honey amber coupon button with navy text and a sliding arrow; the one action per view.",
+      "html": "<a class=\"ds-boton\" href=\"#\">Abrir el libro <svg viewBox=\"0 0 24 12\" aria-hidden=\"true\"><path d=\"M0 6h22M17 1l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></a>",
+      "css": ".ds-boton{display:inline-flex;align-items:center;gap:.7rem;min-height:3.25rem;padding:.85rem 1.6rem;background:var(--cta,#DDA04F);color:var(--cta-texto,#16224A);font-family:Archivo,system-ui,sans-serif;font-weight:600;font-stretch:92%;letter-spacing:.02em;text-decoration:none;border:0;border-radius:2px;cursor:pointer;transition:background-color .45s cubic-bezier(.25,1,.5,1),scale .18s cubic-bezier(.25,1,.5,1)}.ds-boton svg{width:1.25rem;height:auto;transition:translate .45s cubic-bezier(.25,1,.5,1)}.ds-boton:hover{background:var(--cta-hover,#E8B66E)}.ds-boton:hover svg{translate:.25rem 0}.ds-boton:focus-visible{outline:2px solid var(--acento,#DDA04F);outline-offset:3px}.ds-boton:active{scale:.96}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggle on the blue page: thin rule border, fills cream when pressed.",
+      "html": "<div style=\"background:#2B4592;padding:1rem;display:flex;gap:.5rem\"><button class=\"ds-chip\" aria-pressed=\"true\">Azul</button><button class=\"ds-chip\" aria-pressed=\"false\">Cafetal</button></div>",
+      "css": ".ds-chip{min-height:2.75rem;padding:.4rem .95rem;background:transparent;color:#EDE3CC;font:400 .875rem Archivo,system-ui,sans-serif;border:1px solid #5567A6;border-radius:2px;cursor:pointer;transition:border-color .45s cubic-bezier(.25,1,.5,1),color .45s cubic-bezier(.25,1,.5,1)}.ds-chip:hover{border-color:#C9CFE6}.ds-chip:focus-visible{outline:2px solid #DDA04F;outline-offset:3px}.ds-chip[aria-pressed=\"true\"]{background:#EDE3CC;color:#2B4592;border-color:#EDE3CC}"
+    },
+    {
+      "name": "Barra fija",
+      "kind": "nav",
+      "refersTo": "barra",
+      "description": "Sticky bar on the page blue: amber symbol, engraving wordmark, location, small button.",
+      "html": "<nav class=\"ds-barra\"><a class=\"ds-barra__marca\" href=\"#\"><svg viewBox=\"0 0 48 24\" aria-hidden=\"true\"><path d=\"M1 20 12 8l6 6 9-11 9 12h11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg><span>Gloz Coffee</span></a><span class=\"ds-barra__lugar\">Los Santos · 1.850 msnm</span><a class=\"ds-barra__boton\" href=\"#\">Quiero una marca así</a></nav>",
+      "css": ".ds-barra{display:flex;align-items:center;gap:1rem;padding:.5rem 1.5rem;background:#2B4592;color:#EDE3CC;border-bottom:1px solid #5567A6;font-family:Archivo,system-ui,sans-serif}.ds-barra__marca{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;color:inherit;text-decoration:none}.ds-barra__marca svg{width:2.4rem;height:1.2rem;color:#DDA04F}.ds-barra__marca span{font-family:'Castoro Titling',Castoro,Georgia,serif;font-size:1rem;letter-spacing:.12em;text-transform:uppercase}.ds-barra__lugar{font-size:.8125rem;font-stretch:82%;letter-spacing:.14em;text-transform:uppercase;color:#C9CFE6}.ds-barra__boton{margin-left:auto;display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1rem;background:#DDA04F;color:#16224A;font-weight:600;font-size:.875rem;text-decoration:none;border-radius:2px;white-space:nowrap;transition:background-color .45s cubic-bezier(.25,1,.5,1)}.ds-barra__boton:hover{background:#E8B66E}.ds-barra__boton:focus-visible,.ds-barra__marca:focus-visible{outline:2px solid #DDA04F;outline-offset:3px}"
+    },
+    {
+      "name": "Indice",
+      "kind": "nav",
+      "refersTo": "indice",
+      "description": "Ruled index list with a small perforated amber stamp per row and a condensed status label.",
+      "html": "<ul class=\"ds-indice\"><li><a href=\"#\"><span class=\"ds-timbre\"></span>Nombre y logo<span class=\"ds-indice__luego\">01</span></a></li><li><a href=\"#\"><span class=\"ds-timbre\"></span>Color<span class=\"ds-indice__luego\">02</span></a></li><li><a href=\"#\"><span class=\"ds-timbre\"></span>Empaque<span class=\"ds-indice__luego\">05</span></a></li></ul>",
+      "css": ".ds-indice{list-style:none;margin:0;padding:1rem;background:#2B4592;color:#EDE3CC;font:400 .9375rem Archivo,system-ui,sans-serif}.ds-indice li{border-bottom:1px solid #5567A6}.ds-indice li:first-child{border-top:1px solid #5567A6}.ds-indice a{display:flex;align-items:center;gap:.8rem;min-height:2.75rem;color:inherit;text-decoration:none;transition:color .45s cubic-bezier(.25,1,.5,1)}.ds-indice a:hover{color:#E7B56A}.ds-indice a:focus-visible{outline:2px solid #DDA04F;outline-offset:3px}.ds-timbre{width:.95rem;height:1.15rem;flex:none;background:#C9842B;-webkit-mask:radial-gradient(circle 1.3px at 50% 0,#0000 97%,#000) 0 0/4.4px 4.4px round no-repeat,radial-gradient(circle 1.3px at 50% 100%,#0000 97%,#000) 0 100%/4.4px 4.4px round no-repeat,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 2.6px) no-repeat;mask:radial-gradient(circle 1.3px at 50% 0,#0000 97%,#000) 0 0/4.4px 4.4px round no-repeat,radial-gradient(circle 1.3px at 50% 100%,#0000 97%,#000) 0 100%/4.4px 4.4px round no-repeat,linear-gradient(#000 0 0) 50% 50%/100% calc(100% - 2.6px) no-repeat}.ds-indice__luego{margin-left:auto;font-size:.75rem;font-stretch:82%;letter-spacing:.08em;text-transform:uppercase;color:#C9CFE6;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Ficha de lote",
+      "kind": "card",
+      "refersTo": "placa-papel",
+      "description": "Gummed-paper lot card: process band, condensed lot code, Castoro name, tabular data list, cherry italic notes. Flat, no shadow.",
+      "html": "<article class=\"ds-ficha\"><div class=\"ds-ficha__banda\"></div><span class=\"ds-ficha__lote\">Lote 01 · ficticio</span><h3>Quebrada Fría</h3><dl><dt>Altura</dt><dd>1.850 msnm</dd><dt>Proceso</dt><dd>Honey amarillo</dd><dt>Variedad</dt><dd>Caturra</dd></dl><p class=\"ds-ficha__notas\">Panela, naranja, cacao</p></article>",
+      "css": ".ds-ficha{max-width:22rem;background:#EDE3CC;color:#2A1A12;padding:1.6rem 1.5rem 1.5rem;font:400 1rem/1.6 Archivo,system-ui,sans-serif}.ds-ficha__banda{height:.5rem;background:#E2B23F;margin:0 0 1.1rem}.ds-ficha__lote{font-size:.75rem;font-stretch:78%;letter-spacing:.14em;text-transform:uppercase;color:#5E4A3B}.ds-ficha h3{margin:.4rem 0 1rem;font:400 1.6rem/1.15 Castoro,Georgia,serif}.ds-ficha dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid rgba(42,26,18,.3)}.ds-ficha dt,.ds-ficha dd{margin:0;padding:.45rem 0;border-bottom:1px solid rgba(42,26,18,.3);font-size:.875rem}.ds-ficha dt{font-size:.75rem;font-stretch:80%;letter-spacing:.1em;text-transform:uppercase;color:#5E4A3B;padding-right:1rem;padding-top:.6rem}.ds-ficha dd{font-variant-numeric:tabular-nums}.ds-ficha__notas{margin:1rem 0 0;font:italic 400 1.2rem Castoro,Georgia,serif;color:#9E2B25}"
+    },
+    {
+      "name": "Sello perforado",
+      "kind": "custom",
+      "refersTo": "sello",
+      "description": "Gummed paper stamp with teeth only on its edges, espresso frame, process band, altitude denomination and a short neutral drop shadow.",
+      "html": "<div style=\"background:#2B4592;padding:2rem\"><figure class=\"ds-sello\"><div class=\"ds-sello__cara\"><span class=\"ds-sello__marca\">GLOZ</span><span class=\"ds-sello__valor\">1850</span><span class=\"ds-sello__unidad\">MSNM</span><span class=\"ds-sello__banda\"></span></div></figure></div>",
+      "css": ".ds-sello{margin:0;width:11rem;filter:drop-shadow(0 8px 12px rgba(8,14,40,.45))}.ds-sello__cara{--r:4px;--s:12px;display:grid;justify-items:center;gap:.2rem;padding:1.4rem 1rem 1rem;background:#EDE3CC;color:#2A1A12;box-shadow:inset 0 0 0 10px #EDE3CC,inset 0 0 0 11px #2A1A12;-webkit-mask:radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;mask:radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat}.ds-sello__marca{font:400 1rem 'Castoro Titling',Castoro,Georgia,serif;letter-spacing:.14em}.ds-sello__valor{font:400 3rem/1 'Castoro Titling',Castoro,Georgia,serif;letter-spacing:.01em}.ds-sello__unidad{font:600 .7rem Archivo,system-ui,sans-serif;font-stretch:76%;letter-spacing:.34em}.ds-sello__banda{width:100%;height:.5rem;margin-top:.5rem;background:#E2B23F}"
+    },
+    {
+      "name": "Borde de correo aéreo",
+      "kind": "custom",
+      "refersTo": "borde-aereo",
+      "description": "Airmail envelope stripe: red, paper, blue, paper at -45 degrees. Marks the gift and the envelope pieces.",
+      "html": "<div class=\"ds-borde-aereo\"></div>",
+      "css": ".ds-borde-aereo{width:100%;height:10px;background:repeating-linear-gradient(-45deg,#9E2B25 0 16px,#EDE3CC 16px 22px,#2B4592 22px 38px,#EDE3CC 38px 44px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Correo de altura",
+    "overview": "Gloz Coffee is a stamp album, not a coffee bag. The page is airmail blue. Each lot is an engraved postal issue printed on gummed paper with perforated edges. Its denomination is the farm's altitude (1.850). A circular cancellation stamp doubles as the traceability record, and the airmail envelope border marks the gift for travellers. Illustration is line engraving only, and tone comes from line density, never from fills or gradients. Text on the page is cream, buttons carry navy postal ink, and espresso ink appears only on paper objects.\n\nDensity is calm and editorial: one column at most 76rem wide, generous section rhythm, thin rules (1px `filete`) for structure, and a perforation row at the top of every section. Depth exists only where a physical object sits on the page. The brand rejects the kraft bag with a thin centred serif, cream and generic brown beans. The user also confirmed the rejection of warm brown-black, pure black and pale \"papel avión\" grounds, which read as AI-generated.\n\nThere are two themes. **Azul vía aérea** is the main and default ground. **Cafetal** (leaf green page, roasted-bean blocks and engraving ink, ripe-cherry cancellation, pintona symbol) uses colours measured from real coffee-plant photos. It is reserved for the travellers' gift box and seasonal pieces.",
+    "keyCharacteristics": [
+      "Airmail blue page with cream text. Never a dark or black page ground.",
+      "Gummed paper objects (stamps, labels, sheets) with tooth perforation only on their edges.",
+      "Line engraving where tone equals line density, drawn in airmail blue ink.",
+      "Engraving capitals (Castoro Titling) plus a variable-width grotesque (Archivo) with tabular figures.",
+      "One colour band per process. Circular cancellation marks.",
+      "Short, neutral shadows under physical objects only."
+    ],
+    "rules": [
+      { "name": "The Airmail Ground Rule", "body": "The page is azul vía aérea. Cafetal is a theme scoped to the gift box and seasonal pieces, applied by switching the theme on that section, never by recolouring by hand. No page ground is ever dark brown, black or pale airmail paper.", "section": "colors" },
+      { "name": "The Ink Placement Rule", "body": "Cream is the ink on the page, espresso is the ink on paper, navy is the ink on buttons. Espresso never sets text directly on the blue page.", "section": "colors" },
+      { "name": "The Proportion Rule", "body": "Roughly blue 55%, paper 25%, espresso 10%, amber 6%, red 4%. Amber means action. Red means cancellation or tasting notes.", "section": "colors" },
+      { "name": "The Engraver's Capitals Rule", "body": "Castoro Titling is always uppercase and always tracked. It names things (brand, lot, value). It never sets running text.", "section": "typography" },
+      { "name": "The Tabular Data Rule", "body": "Altitudes, prices, weights and lot codes use tabular figures in condensed Archivo.", "section": "typography" },
+      { "name": "The Physical Object Rule", "body": "A shadow means \"this object could be picked up\". Panels, bars, cards of text and headings never cast one. Shadows are never hard-offset or coloured.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every page on azul vía aérea (#2B4592) with cream text, and switch to the Cafetal theme only for the gift box and seasonal pieces.",
+      "Do put espresso ink only on gummed-paper objects, and navy ink only on amber buttons.",
+      "Do draw illustration as line engraving whose tone is line density, in the engraving ink of the theme.",
+      "Do give each lot exactly one process band colour from the `proceso-*` set.",
+      "Do set altitude, price and lot data in condensed Archivo with tabular figures.",
+      "Do keep shadows short and neutral (0 10px 16px at roughly 24% navy-black), only under stamps, bags, the box and mockups.",
+      "Do open sections with the perforation row and separate content with 1px `filete` rules.",
+      "Do ease entrances with power3.out (`cubic-bezier(.25,1,.5,1)`, 0.9s, 0.06s stagger, 24px travel) and honour reduced motion."
+    ],
+    "donts": [
+      "Don't use dark brown-black, pure black or pale airmail-paper (\"papel avión\") page grounds.",
+      "Don't use the Cafetal palette for the book or the main brand surfaces.",
+      "Don't put shadows on panels, bars, text or headings, and never use hard-offset or coloured shadows.",
+      "Don't set Bodoni Moda outside the sample sheet's type toggle.",
+      "Don't place a tracked uppercase label above a section heading as a kicker or eyebrow.",
+      "Don't perforate the interior of a paper object; teeth live only on the edges.",
+      "Don't use kraft, generic brown beans, centred thin serifs on cream, or the Costa Rican clichés listed in PRODUCT.md.",
+      "Don't imitate the official Correos de Costa Rica identity."
+    ]
+  }
+}

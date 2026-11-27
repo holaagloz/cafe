@@ -1,0 +1,243 @@
+// Textos de la tienda en español e inglés. Para cambiar un texto, edítalo aquí y corre
+// `node herramientas/armar.mjs` desde la carpeta tienda-fase-3.
+export const TEXTOS = {
+  es: {
+    lang: 'es',
+    locale: 'es_CR',
+    titulo: 'Gloz Coffee · Café de altura de Costa Rica',
+    descripcion: 'Microlotes de Los Santos, tostados en Costa Rica, para chorreador, filtro y espresso. Elige en el estante y compra por WhatsApp. Tienda de muestra de Gloz Studio.',
+    saltar: 'Saltar al estante',
+    otroIdioma: { corto: 'EN', largo: 'English', aria: 'Read this page in English' },
+    nav: { cafes: 'Cafés', chorrear: 'Cómo chorrear', regalo: 'Regalo', origen: 'Origen' },
+    pedido: 'Pedido',
+    pedidoAria: 'Abrir tu pedido',
+
+    portada: {
+      frase: 'Café de altura para tu chorreador.',
+      texto: 'Microlotes de Los Santos, de 1.720 a 1.960 metros, tostados en Costa Rica. Eliges en el estante y lo compras por WhatsApp.',
+      boton: 'Elegir mi café',
+      secundario: 'Cómo chorrear',
+      aviso: 'Tienda de muestra de Gloz Studio. Los precios son de ejemplo.',
+      escena: 'Un chorreador de madera con su bolsa de tela goteando café en una taza roja de peltre, junto a una bolsa de Gloz Coffee y una rama de cafeto con cerezas.',
+    },
+
+    cafes: {
+      titulo: 'Tres fincas, tres alturas',
+      intro: 'Cada bolsa lleva el sello de su lote: la finca, la altura y el proceso. Elige la presentación, la molienda y cuántas quieres.',
+    },
+    producto: {
+      presentacion: 'Presentación',
+      molienda: 'Molienda',
+      cantidad: 'Cantidad',
+      menos: 'Quitar una',
+      mas: 'Agregar una',
+      comprar: 'Comprar',
+      agregar: 'Agregar al pedido',
+      aprox: 'aprox.',
+      lote: 'Lote',
+      msnm: 'msnm',
+      tueste: 'Tueste',
+      variedad: 'Variedad',
+      bolsa: 'Bolsa',
+      grano: 'grano entero',
+      unidades: 'Dos bolsas',
+    },
+
+    chorrear: {
+      titulo: 'Cómo chorrear',
+      intro: 'El chorreador es el café de las casas ticas: un soporte de madera, una bolsa de tela y agua caliente. Así le sacas el sabor a un lote de altura.',
+      ilustracion: 'El chorreador en cada paso del chorreo.',
+      pasos: [
+        { t: 'Calienta el agua', d: 'Apágala justo antes de que hierva, entre 92 y 96 °C. Muy caliente quema el café.' },
+        { t: 'Moja la bolsa', d: 'Pásale agua caliente para quitarle el gusto a tela y calentar la taza. Bota esa agua.' },
+        { t: 'Pon el café', d: 'Una cucharada colmada, unos 10 g, por cada taza de 150 ml. Molido medio, como arena gruesa.' },
+        { t: 'Chorrea despacio', d: 'Primero un chorrito para mojar el café y espera 30 segundos. Después el resto, en círculos, sin llenar la bolsa hasta el borde.' },
+        { t: 'Lava la bolsa', d: 'Solo con agua, nunca con jabón, y déjala secar al aire. Con el uso se pone café: así debe ser.' },
+      ],
+      equipo: 'Para chorrear en casa',
+      equipoIntro: 'Si todavía no tienes chorreador, empieza aquí.',
+    },
+
+    regalo: {
+      titulo: 'Regalo para viajeros',
+      intro: 'Una caja para llevarse la montaña en la maleta. Viene en la paleta Cafetal, con los colores del cafeto.',
+      abrir: 'Abrir la caja',
+      cerrar: 'Cerrar la caja',
+      tapaLema: 'Café de altura de Costa Rica',
+      tapaLemaEn: 'High-altitude coffee from Costa Rica',
+      tapaContiene: '2 lotes de 125 g',
+      tapaContieneEn: '2 lots, 125 g each',
+      postal: 'Desde 1.960 metros, con cariño.',
+      postalEn: 'From 1,960 meters, with love.',
+    },
+
+    origen: {
+      titulo: 'Desde Los Santos',
+      intro: 'Los tres lotes vienen de la zona de Los Santos, al sur de San José, donde el café crece entre la neblina. Más altura, más lento madura el grano y más dulce sale la taza.',
+      dato: 'En el Cup of Excellence de Costa Rica 2026, los cafés de Los Santos ganaron 18 de los 30 lugares.',
+      fuente: 'Fuente: Alliance for Coffee Excellence, resultados de Costa Rica 2026.',
+      ficticio: 'Las fincas son de ejemplo; los lugares y las alturas son reales.',
+      perfil: 'Perfil de la cordillera con los tres lotes: Los Cipreses a 1.720 metros, Quebrada Fría a 1.850 y La Cumbrera a 1.960.',
+    },
+
+    preguntas: {
+      titulo: 'Antes de comprar',
+      lista: [
+        { p: '¿Cómo compro?', r: 'Elige el café, la presentación, la molienda y la cantidad. «Comprar» abre WhatsApp con ese producto; si quieres varios, agrégalos al pedido y envíalos juntos en un solo mensaje.' },
+        { p: '¿Cómo pago y cuánto cuesta el envío?', r: 'Te lo confirmamos por WhatsApp al recibir tu pedido, según a dónde lo enviemos.' },
+        { p: '¿Grano entero o molido?', r: 'El grano entero se conserva mejor. Si no tienes molino, elige la molienda de tu método: chorreador, filtro o espresso.' },
+        { p: '¿Gloz Coffee es una marca real?', r: 'Es una marca de muestra que creó Gloz Studio para enseñar una tienda completa. Los pedidos llegan al WhatsApp del estudio.' },
+      ],
+    },
+
+    cierre: {
+      titulo: 'Una tienda hecha por Gloz Studio',
+      texto: 'Gloz Studio es un estudio de marketing y desarrollo de software. Gloz Coffee es nuestra muestra: la investigación, la marca y esta tienda, de punta a punta.',
+      boton: 'Quiero una tienda así',
+      mensaje: 'Hola Gloz, vi la tienda de Gloz Coffee y quiero una tienda así para mi marca.',
+      logo: 'Logo de Gloz Studio',
+    },
+    pie: {
+      ficticio: 'Gloz Coffee es una marca ficticia de Gloz Studio, creada como muestra de portafolio. Fincas, lotes y precios son de ejemplo; el precio en dólares es aproximado. Regiones, altitudes y procesos salen de la investigación de la fase 1 (noviembre de 2026).',
+      fase: 'Tienda · Fase 3',
+    },
+
+    boleta: {
+      titulo: 'Tu pedido',
+      cerrar: 'Cerrar',
+      vacia: 'Todavía no hay nada en el pedido. Elige un café en el estante.',
+      total: 'Total',
+      nota: 'Nota para el pedido (opcional)',
+      notaAyuda: 'Tu nombre, la provincia o una indicación.',
+      enviar: 'Comprar por WhatsApp',
+      aviso: 'Se abre WhatsApp con tu pedido escrito. Te confirmamos el envío y la forma de pago.',
+      vaciar: 'Vaciar el pedido',
+      quitar: 'Quitar',
+      enviado: '¿Ya lo enviaste? Puedes vaciar el pedido.',
+      verPedido: 'Ver pedido',
+      articulos: ['artículo', 'artículos'],
+      agregado: 'Agregado al pedido',
+      sinJs: 'El pedido necesita JavaScript. Usa «Comprar» en cada producto.',
+    },
+  },
+
+  en: {
+    lang: 'en',
+    locale: 'en_US',
+    titulo: 'Gloz Coffee · High-altitude coffee from Costa Rica',
+    descripcion: 'Microlots from Los Santos, roasted in Costa Rica, for chorreador, pour-over and espresso. Pick from the shelf and buy on WhatsApp. A Gloz Studio demo shop.',
+    saltar: 'Skip to the shelf',
+    otroIdioma: { corto: 'ES', largo: 'Español', aria: 'Leer esta página en español' },
+    nav: { cafes: 'Coffees', chorrear: 'How to brew', regalo: 'Gift', origen: 'Origin' },
+    pedido: 'Order',
+    pedidoAria: 'Open your order',
+
+    portada: {
+      frase: 'High-altitude coffee for your chorreador.',
+      texto: 'Microlots from Los Santos, grown at 1,720 to 1,960 meters and roasted in Costa Rica. Pick from the shelf and buy on WhatsApp.',
+      boton: 'Choose my coffee',
+      secundario: 'How to brew',
+      aviso: 'A Gloz Studio demo shop. Prices are examples.',
+      escena: 'A wooden chorreador with its cloth filter dripping coffee into a red enamel mug, next to a Gloz Coffee bag and a coffee branch with cherries.',
+    },
+
+    cafes: {
+      titulo: 'Three farms, three altitudes',
+      intro: 'Every bag carries its lot stamp: the farm, the altitude and the process. Choose the size, the grind and how many you want.',
+    },
+    producto: {
+      presentacion: 'Size',
+      molienda: 'Grind',
+      cantidad: 'Quantity',
+      menos: 'Remove one',
+      mas: 'Add one',
+      comprar: 'Buy',
+      agregar: 'Add to order',
+      aprox: 'approx.',
+      lote: 'Lot',
+      msnm: 'masl',
+      tueste: 'Roast',
+      variedad: 'Variety',
+      bolsa: 'Bag',
+      grano: 'whole bean',
+      unidades: 'Two filters',
+    },
+
+    chorrear: {
+      titulo: 'How to brew with a chorreador',
+      intro: 'The chorreador is how Costa Rican homes make coffee: a wooden stand, a cloth filter and hot water. This is how to get the most from a high-altitude lot.',
+      ilustracion: 'The chorreador at each step of the brew.',
+      pasos: [
+        { t: 'Heat the water', d: 'Take it off just before it boils, between 92 and 96 °C. Water that is too hot burns the coffee.' },
+        { t: 'Rinse the filter', d: 'Pour hot water through it to remove the cloth taste and warm the mug. Throw that water out.' },
+        { t: 'Add the coffee', d: 'One heaped spoon, about 10 g, for every 150 ml cup. Medium grind, like coarse sand.' },
+        { t: 'Pour slowly', d: 'Start with a splash to wet the coffee and wait 30 seconds. Then pour the rest in circles, without filling the filter to the rim.' },
+        { t: 'Wash the filter', d: 'With water only, never soap, and let it air dry. It will turn coffee-colored over time: that is how it should be.' },
+      ],
+      equipo: 'Brew it at home',
+      equipoIntro: 'If you do not have a chorreador yet, start here.',
+    },
+
+    regalo: {
+      titulo: 'A gift for travelers',
+      intro: 'A box to take the mountains home in your suitcase. It comes in the Cafetal palette, the colors of the coffee plant.',
+      abrir: 'Open the box',
+      cerrar: 'Close the box',
+      tapaLema: 'Café de altura de Costa Rica',
+      tapaLemaEn: 'High-altitude coffee from Costa Rica',
+      tapaContiene: '2 lotes de 125 g',
+      tapaContieneEn: '2 lots, 125 g each',
+      postal: 'Desde 1.960 metros, con cariño.',
+      postalEn: 'From 1,960 meters, with love.',
+    },
+
+    origen: {
+      titulo: 'From Los Santos',
+      intro: 'All three lots come from Los Santos, south of San José, where coffee grows in the mist. The higher the farm, the slower the cherry ripens and the sweeter the cup.',
+      dato: 'At the Cup of Excellence Costa Rica 2026, coffees from Los Santos took 18 of the 30 places.',
+      fuente: 'Source: Alliance for Coffee Excellence, Costa Rica 2026 results.',
+      ficticio: 'The farms are examples; the places and altitudes are real.',
+      perfil: 'Mountain profile with the three lots: Los Cipreses at 1,720 meters, Quebrada Fría at 1,850 and La Cumbrera at 1,960.',
+    },
+
+    preguntas: {
+      titulo: 'Before you buy',
+      lista: [
+        { p: 'How do I buy?', r: 'Choose the coffee, the size, the grind and the quantity. “Buy” opens WhatsApp with that product; for several, add them to your order and send them together in one message.' },
+        { p: 'How do I pay, and how much is shipping?', r: 'We confirm both on WhatsApp when your order arrives, depending on where we ship it.' },
+        { p: 'Whole bean or ground?', r: 'Whole bean keeps better. If you have no grinder, pick the grind for your method: chorreador, pour-over or espresso.' },
+        { p: 'Is Gloz Coffee a real brand?', r: 'It is a demo brand made by Gloz Studio to show a complete shop. Orders go to the studio’s WhatsApp.' },
+      ],
+    },
+
+    cierre: {
+      titulo: 'A shop made by Gloz Studio',
+      texto: 'Gloz Studio is a marketing and software development studio. Gloz Coffee is our showcase: the research, the brand and this shop, end to end.',
+      boton: 'I want a shop like this',
+      mensaje: 'Hi Gloz, I saw the Gloz Coffee shop and I want a shop like this for my brand.',
+      logo: 'Gloz Studio logo',
+    },
+    pie: {
+      ficticio: 'Gloz Coffee is a fictional brand made by Gloz Studio as a portfolio piece. Farms, lots and prices are examples; dollar prices are approximate. Regions, altitudes and processes come from the phase 1 research (November 2026).',
+      fase: 'Shop · Phase 3',
+    },
+
+    boleta: {
+      titulo: 'Your order',
+      cerrar: 'Close',
+      vacia: 'Your order is empty. Pick a coffee from the shelf.',
+      total: 'Total',
+      nota: 'Note for your order (optional)',
+      notaAyuda: 'Your name, where you are, or any request.',
+      enviar: 'Buy on WhatsApp',
+      aviso: 'WhatsApp opens with your order written out. We confirm shipping and payment.',
+      vaciar: 'Empty the order',
+      quitar: 'Remove',
+      enviado: 'Already sent it? You can empty the order.',
+      verPedido: 'View order',
+      articulos: ['item', 'items'],
+      agregado: 'Added to your order',
+      sinJs: 'The order needs JavaScript. Use “Buy” on each product.',
+    },
+  },
+};
