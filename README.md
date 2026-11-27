@@ -77,5 +77,6 @@ Todo está en [`tienda-fase-3/`](tienda-fase-3/). Detalle, precios, cómo editar
 - **Compra:** cada producto se pide con presentación, molienda y cantidad. «Comprar» abre WhatsApp de Gloz Studio con ese producto; «Agregar al pedido» junta varios en una boleta que se envía en un solo mensaje.
 - **Productos (precios de ejemplo):** los tres lotes en 250 g y 125 g, el chorreador con su bolsa, bolsas de repuesto y la caja para viajeros.
 - **Cómo regenerarla:** desde `tienda-fase-3/`, correr `node herramientas/armar.mjs`.
+- **Publicación:** `.github/workflows/pages.yml` publica solo `tienda-fase-3/` en GitHub Pages en cada push a `main` o `master` (en Settings → Pages, Source: GitHub Actions). Pasos en el LEEME de la tienda.
 
 Requisitos de la investigación que quedaron cubiertos: ficha de origen por lote, precios en colones y dólares, sitio en español e inglés, WhatsApp como canal de venta y la caja de degustación para turistas. Quedan para una versión real: envíos, suscripción, quiz y talleres.

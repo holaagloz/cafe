@@ -177,6 +177,9 @@ The palette is a postal one: airmail blue paper, gummed cream, espresso and navy
 - **Cereza pintona** (`pintona`): symbol and flight line (5.1:1 on verde).
 - `cafetal-filete`, `cafetal-texto-2` and `cafetal-cta-texto` replace rules, secondary text and button text inside the theme.
 
+### Shop gift ground (phase 3 store only)
+At the user's request (27 nov 2026) the store shows the travellers' gift on a **cherry-red ground** (`#A51E2A`, cream text 5.8:1, secondary text `#F6DCD4` 5.7:1, control borders `#E39A9A`) instead of Cafetal green. The box there is airmail blue with a blue/red airmail border. It is a scoped theme (`data-tema="regalo"`), switched on the section, never a hand recolour. The brand book keeps Cafetal until the user decides otherwise.
+
 ### Process band
 Each lot carries exactly one band colour by process: lavado, honey blanco, honey amarillo, honey rojo, honey negro, natural and anaeróbico (`proceso-*`). It appears as a strip at the bottom of the bag, at the top of the lot card, and under the business card.
 
@@ -267,6 +270,14 @@ A gummed paper stamp with a perforated edge, an espresso frame, a process-colour
 
 ### Lot label and bag
 A blue pouch with a heat-seal strip, a valve, a paper label holding the lot stamp and a process band at its base. The back is a paper data sheet: tabular data list, cherry italic notes, a QR inside a cancellation ring, and a footer. The bag flips between front and back.
+
+In the store the back is the same blue pouch with a gummed-paper label stuck on it (perforated edges, 1px espresso frame, a small cherry cancellation): lot and process in label type with the band swatch, the lot name in Castoro, notes in cherry italic, and an altitude / variety / roast list. Sizes are in `cqi` of the bag so the three labels are identical. Size and grind controls are printed in cream on the blue below the label. It flips on hover, on keyboard focus of its controls, and on touch screens by a tap on the bag or the «Ver el reverso» button in the hanging tag.
+
+### Hanging tag and band button (store)
+The paper tag hanging from the shelf carries name (Castoro), price (condensed Archivo, tabular) and a full-width button in the product's **band colour** (`--banda`) with its contrast ink (`--banda-texto`: navy on light bands, `papel-luz` on dark ones) and a 3px inset bottom edge. Hover lightens bands with dark ink and darkens bands with light ink. Non-bag products take the colour of their drawing (cup red, pine amber); the gift box takes airmail blue.
+
+### Order panel (store)
+A large hanging tag: the tags' `papel` paper, `tinta` ink, `tinta-2` secondary text, Castoro names and 1px rules at 30% ink, perforated along the exposed edge (left on desktop, top on mobile; 4px holes every 12px, CSS mask on the scroll sheet, drop shadow on its wrapper). While the order has items, the tags' cancellation stamp (`#matasellos`, `cereza`, 80%, −6°) sits large beside the title. Each line has a small perforated stamp in the product's band colour. The total reads like a tag price. Delivery details (name and address required, comment optional) sit in `papel-luz` fields; errors in `cereza`. The WhatsApp button is airmail blue with `papel-luz` text (7.7:1), not amber. While open, the page behind is scroll-locked (`html.sin-scroll`, scrollbar gap compensated) so only the panel scrolls.
 
 ### Gift box (Cafetal)
 Set in the Cafetal theme: a grano base holding two 125g mini bags and a tilted postcard. The papel lid carries the airmail border, a ripe-cherry seal, the engraving name and a bilingual italic line. It opens backwards (rotateX 78°, 1s power3.inOut), or fades with reduced motion.

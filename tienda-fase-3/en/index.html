@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 
 <link rel="alternate" hreflang="en" href="./">
-<link rel="alternate" hreflang="es" href="../">
+<link rel="alternate" hreflang="es" href="../index.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Gloz Coffee · High-altitude coffee from Costa Rica">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/castoro-titling.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/tienda.css?v=20261127c">
+<link rel="stylesheet" href="../css/tienda.css?v=20261127r">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
@@ -59,7 +59,9 @@
     <symbol id="flecha-abajo" viewBox="0 0 20 20"><path d="M10 2v15M4.5 12 10 17.5 15.5 12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="ico-boleta" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-2.33-1.5-2.34 1.5L12 19l-2.33 1.5L7.33 19 5 20.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="ico-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-3.9A8 8 0 1 1 8.3 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.6c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6v.5c0 .4-.2.7-.6.9-.6.3-1.6.4-3-.2-1.7-.8-3.2-2.3-4-4-.6-1.3-.4-2.4-.2-2.9z" fill="currentColor"/></symbol>
-    <symbol id="ico-cerrar" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="ico-carrito" viewBox="0 0 24 24"><path d="M3 4h2.6l2.2 11h9.9l1.9-8H6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.4" cy="19.2" r="1.4" fill="currentColor"/><circle cx="16.6" cy="19.2" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="ico-girar" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 3.2v4.2h-4.2M6 20.8v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-cerrar"viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="ico-menos" viewBox="0 0 20 20"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="ico-mas" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </defs>
@@ -72,7 +74,7 @@
   <nav class="barra__nav" aria-label="Sections">
     <a href="#cafes">Coffees</a><a href="#chorrear">How to brew</a><a href="#regalo">Gift</a><a href="#origen">Origin</a>
   </nav>
-  <a class="barra__idioma" href="../" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  <a class="barra__idioma" href="../index.html" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
   <button type="button" class="barra__pedido" data-abrir-pedido aria-haspopup="dialog" aria-controls="boleta" aria-label="Open your order">
     <svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-boleta"/></svg><span class="barra__pedido-txt">Order</span><b class="barra__cuenta" data-cuenta>0</b>
   </button>
@@ -169,15 +171,16 @@
 <!-- ============ INICIO: CAFÉS ============ -->
 <section class="sec cafes" id="cafes" aria-labelledby="t-cafes">
   <h2 class="sec__titulo" id="t-cafes">Three farms, three altitudes</h2>
-  <p class="sec__intro">Every bag carries its lot stamp: the farm, the altitude and the process. Choose the size, the grind and how many you want.</p>
+  <p class="sec__intro">Every bag carries its lot stamp: the farm, the altitude and the process. Hover over a bag, or tap it on your phone, to see its back: that is where the details are and where you pick size and grind.</p>
   <div class="estante" data-estante>
-    <article class="producto" id="lote-01" data-producto="lote-01" style="--banda:var(--p-amarillo);--giro:-1.4deg" aria-labelledby="n-lote-01">
+    <article class="producto producto--cafe" id="lote-01" data-producto="lote-01" style="--banda:var(--p-amarillo);--banda-texto:var(--correo);--banda-hover:color-mix(in srgb,var(--p-amarillo) 85%,#fff);--giro:-1.4deg" aria-labelledby="n-lote-01">
     <div class="producto__objeto">
       <figure class="bolsa" data-bolsa>
-        <div class="bolsa__cara">
-          <span class="bolsa__sellado" aria-hidden="true"></span>
-          <span class="bolsa__valvula" aria-hidden="true"></span>
-          <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 01 stamp: yellow honey, Quebrada Fría farm, 1,850 meters" style="--grabado:var(--aereo)">
+        <div class="bolsa__giro">
+          <div class="bolsa__cara">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <span class="bolsa__valvula" aria-hidden="true"></span>
+            <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 01 stamp: yellow honey, Quebrada Fría farm, 1,850 meters" style="--grabado:var(--aereo)">
   <rect class="sello__papel" width="480" height="600" mask="url(#dentado-sello)"/>
   <rect class="sello__marco" x="22" y="22" width="436" height="556" stroke-width="1.6"/>
   <rect class="sello__marco" x="28" y="28" width="424" height="544" stroke-width=".6"/>
@@ -193,46 +196,52 @@
   <text class="sello__valor" x="438" y="532" text-anchor="end">1850</text>
   <text class="sello__unidad" x="436" y="556" text-anchor="end">MSNM</text>
 </svg></div>
-          <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
-          <span class="bolsa__banda" aria-hidden="true"></span>
+            <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
+          <div class="bolsa__cara bolsa__dorso">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <div class="dorso__etiqueta">
+                <p class="dorso__lote">Lot 01 · Yellow honey</p>
+                <p class="dorso__nombre">Quebrada Fría</p>
+                <p class="dorso__notas">peach, panela and orange blossom</p>
+                <dl class="dorso__ficha">
+                  <div><dt>Altitude</dt><dd>1,850 masl</dd></div>
+                  <div><dt>Variety</dt><dd>Catuaí</dd></div>
+                  <div><dt>Roast</dt><dd>Filter, light-medium</dd></div>
+                </dl>
+                <svg class="dorso__sello" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#sello-redondo"/></svg>
+            </div>
+            <p class="bolsa__peso" aria-hidden="true"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
         </div>
       </figure>
     </div>
-    <div class="etiqueta">
+    <div class="etiqueta etiqueta--corta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
       <h3 class="etiqueta__nombre" id="n-lote-01">Quebrada Fría</h3>
-      <p class="etiqueta__datos">Lot 01 · Yellow honey · 1,850 masl</p>
-      <p class="etiqueta__notas">peach, panela and orange blossom</p>
-      <dl class="etiqueta__ficha">
-        <div><dt>Variety</dt><dd>Catuaí</dd></div>
-        <div><dt>Roast</dt><dd>Filter, light-medium</dd></div>
-      </dl>
-      <fieldset class="opciones">
-        <legend class="campo__etq">Size</legend>
-        <label class="opcion"><input type="radio" name="op-lote-01" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-01" value="125" data-opcion><span>125 g</span></label>
-      </fieldset><label class="campo">
-        <span class="campo__etq">Grind</span>
-        <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
-      </label>
-      <p class="precio"><b data-precio>₡12,500</b> <span data-usd>approx. US$25</span></p>
-      <div class="compra">
-        <div class="cantidad" data-cantidad>
-          <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
-          <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
-          <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
-        </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Quebrada%20Fr%C3%ADa%20(lot%2001%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A112%2C500%0ATotal%3A%20%E2%82%A112%2C500%20(approx.%20US%2425)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
-      </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <p class="etiqueta__precio"><b data-precio>₡12,500</b> <span data-usd>approx. US$25</span></p>
+      <div class="etiqueta__opciones"><fieldset class="opciones">
+          <legend class="sr-only">Size</legend>
+          <label class="opcion"><input type="radio" name="op-lote-01" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-01" value="125" data-opcion><span>125 g</span></label>
+        </fieldset><label class="campo">
+          <span class="sr-only">Grind</span>
+          <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
+        </label></div>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar aria-label="Quick buy: Quebrada Fría"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Quick buy</span></button>
+      <button type="button" class="etiqueta__vuelta" data-vuelta aria-pressed="false" data-txt-frente="Back to the front" data-txt-reverso="See the back"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-girar"/></svg><span>See the back</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Quebrada%20Fr%C3%ADa%20(lot%2001%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A112%2C500%0ATotal%3A%20%E2%82%A112%2C500%20(approx.%20US%2425)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
     </div>
   </article>
-<article class="producto" id="lote-02" data-producto="lote-02" style="--banda:var(--p-natural);--giro:1deg" aria-labelledby="n-lote-02">
+<article class="producto producto--cafe" id="lote-02" data-producto="lote-02" style="--banda:var(--p-natural);--banda-texto:var(--papel-luz);--banda-hover:color-mix(in srgb,var(--p-natural) 85%,#0a0f1e);--giro:1deg" aria-labelledby="n-lote-02">
     <div class="producto__objeto">
       <figure class="bolsa" data-bolsa>
-        <div class="bolsa__cara">
-          <span class="bolsa__sellado" aria-hidden="true"></span>
-          <span class="bolsa__valvula" aria-hidden="true"></span>
-          <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 02 stamp: natural, Los Cipreses farm, 1,720 meters" style="--grabado:var(--p-natural)">
+        <div class="bolsa__giro">
+          <div class="bolsa__cara">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <span class="bolsa__valvula" aria-hidden="true"></span>
+            <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 02 stamp: natural, Los Cipreses farm, 1,720 meters" style="--grabado:var(--p-natural)">
   <rect class="sello__papel" width="480" height="600" mask="url(#dentado-sello)"/>
   <rect class="sello__marco" x="22" y="22" width="436" height="556" stroke-width="1.6"/>
   <rect class="sello__marco" x="28" y="28" width="424" height="544" stroke-width=".6"/>
@@ -248,46 +257,52 @@
   <text class="sello__valor" x="438" y="532" text-anchor="end">1720</text>
   <text class="sello__unidad" x="436" y="556" text-anchor="end">MSNM</text>
 </svg></div>
-          <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
-          <span class="bolsa__banda" aria-hidden="true"></span>
+            <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
+          <div class="bolsa__cara bolsa__dorso">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <div class="dorso__etiqueta">
+                <p class="dorso__lote">Lot 02 · Natural</p>
+                <p class="dorso__nombre">Los Cipreses</p>
+                <p class="dorso__notas">strawberry, cacao and red wine</p>
+                <dl class="dorso__ficha">
+                  <div><dt>Altitude</dt><dd>1,720 masl</dd></div>
+                  <div><dt>Variety</dt><dd>Caturra</dd></div>
+                  <div><dt>Roast</dt><dd>Chorreador and espresso, medium</dd></div>
+                </dl>
+                <svg class="dorso__sello" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#sello-redondo"/></svg>
+            </div>
+            <p class="bolsa__peso" aria-hidden="true"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
         </div>
       </figure>
     </div>
-    <div class="etiqueta">
+    <div class="etiqueta etiqueta--corta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
       <h3 class="etiqueta__nombre" id="n-lote-02">Los Cipreses</h3>
-      <p class="etiqueta__datos">Lot 02 · Natural · 1,720 masl</p>
-      <p class="etiqueta__notas">strawberry, cacao and red wine</p>
-      <dl class="etiqueta__ficha">
-        <div><dt>Variety</dt><dd>Caturra</dd></div>
-        <div><dt>Roast</dt><dd>Chorreador and espresso, medium</dd></div>
-      </dl>
-      <fieldset class="opciones">
-        <legend class="campo__etq">Size</legend>
-        <label class="opcion"><input type="radio" name="op-lote-02" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-02" value="125" data-opcion><span>125 g</span></label>
-      </fieldset><label class="campo">
-        <span class="campo__etq">Grind</span>
-        <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
-      </label>
-      <p class="precio"><b data-precio>₡11,500</b> <span data-usd>approx. US$23</span></p>
-      <div class="compra">
-        <div class="cantidad" data-cantidad>
-          <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
-          <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
-          <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
-        </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Los%20Cipreses%20(lot%2002%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A111%2C500%0ATotal%3A%20%E2%82%A111%2C500%20(approx.%20US%2423)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
-      </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <p class="etiqueta__precio"><b data-precio>₡11,500</b> <span data-usd>approx. US$23</span></p>
+      <div class="etiqueta__opciones"><fieldset class="opciones">
+          <legend class="sr-only">Size</legend>
+          <label class="opcion"><input type="radio" name="op-lote-02" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-02" value="125" data-opcion><span>125 g</span></label>
+        </fieldset><label class="campo">
+          <span class="sr-only">Grind</span>
+          <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
+        </label></div>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar aria-label="Quick buy: Los Cipreses"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Quick buy</span></button>
+      <button type="button" class="etiqueta__vuelta" data-vuelta aria-pressed="false" data-txt-frente="Back to the front" data-txt-reverso="See the back"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-girar"/></svg><span>See the back</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Los%20Cipreses%20(lot%2002%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A111%2C500%0ATotal%3A%20%E2%82%A111%2C500%20(approx.%20US%2423)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
     </div>
   </article>
-<article class="producto" id="lote-03" data-producto="lote-03" style="--banda:var(--p-anaerobico);--giro:-0.6deg" aria-labelledby="n-lote-03">
+<article class="producto producto--cafe" id="lote-03" data-producto="lote-03" style="--banda:var(--p-anaerobico);--banda-texto:var(--papel-luz);--banda-hover:color-mix(in srgb,var(--p-anaerobico) 85%,#0a0f1e);--giro:-0.6deg" aria-labelledby="n-lote-03">
     <div class="producto__objeto">
       <figure class="bolsa" data-bolsa>
-        <div class="bolsa__cara">
-          <span class="bolsa__sellado" aria-hidden="true"></span>
-          <span class="bolsa__valvula" aria-hidden="true"></span>
-          <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 03 stamp: anaerobic, La Cumbrera farm, 1,960 meters" style="--grabado:var(--p-anaerobico)">
+        <div class="bolsa__giro">
+          <div class="bolsa__cara">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <span class="bolsa__valvula" aria-hidden="true"></span>
+            <div class="bolsa__etiqueta"><svg class="sello__svg" viewBox="0 0 480 600" role="img" aria-label="Lot 03 stamp: anaerobic, La Cumbrera farm, 1,960 meters" style="--grabado:var(--p-anaerobico)">
   <rect class="sello__papel" width="480" height="600" mask="url(#dentado-sello)"/>
   <rect class="sello__marco" x="22" y="22" width="436" height="556" stroke-width="1.6"/>
   <rect class="sello__marco" x="28" y="28" width="424" height="544" stroke-width=".6"/>
@@ -303,37 +318,42 @@
   <text class="sello__valor" x="438" y="532" text-anchor="end">1960</text>
   <text class="sello__unidad" x="436" y="556" text-anchor="end">MSNM</text>
 </svg></div>
-          <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
-          <span class="bolsa__banda" aria-hidden="true"></span>
+            <p class="bolsa__peso"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
+          <div class="bolsa__cara bolsa__dorso">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <div class="dorso__etiqueta">
+                <p class="dorso__lote">Lot 03 · Anaerobic</p>
+                <p class="dorso__nombre">La Cumbrera</p>
+                <p class="dorso__notas">jasmine, mandarin and honey</p>
+                <dl class="dorso__ficha">
+                  <div><dt>Altitude</dt><dd>1,960 masl</dd></div>
+                  <div><dt>Variety</dt><dd>Geisha</dd></div>
+                  <div><dt>Roast</dt><dd>Filter, light</dd></div>
+                </dl>
+                <svg class="dorso__sello" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#sello-redondo"/></svg>
+            </div>
+            <p class="bolsa__peso" aria-hidden="true"><span data-peso>250 g</span> · whole bean</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
         </div>
       </figure>
     </div>
-    <div class="etiqueta">
+    <div class="etiqueta etiqueta--corta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
       <h3 class="etiqueta__nombre" id="n-lote-03">La Cumbrera</h3>
-      <p class="etiqueta__datos">Lot 03 · Anaerobic · 1,960 masl</p>
-      <p class="etiqueta__notas">jasmine, mandarin and honey</p>
-      <dl class="etiqueta__ficha">
-        <div><dt>Variety</dt><dd>Geisha</dd></div>
-        <div><dt>Roast</dt><dd>Filter, light</dd></div>
-      </dl>
-      <fieldset class="opciones">
-        <legend class="campo__etq">Size</legend>
-        <label class="opcion"><input type="radio" name="op-lote-03" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-03" value="125" data-opcion><span>125 g</span></label>
-      </fieldset><label class="campo">
-        <span class="campo__etq">Grind</span>
-        <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
-      </label>
-      <p class="precio"><b data-precio>₡13,750</b> <span data-usd>approx. US$27</span></p>
-      <div class="compra">
-        <div class="cantidad" data-cantidad>
-          <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
-          <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
-          <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
-        </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20La%20Cumbrera%20(lot%2003%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A113%2C750%0ATotal%3A%20%E2%82%A113%2C750%20(approx.%20US%2427)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
-      </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <p class="etiqueta__precio"><b data-precio>₡13,750</b> <span data-usd>approx. US$27</span></p>
+      <div class="etiqueta__opciones"><fieldset class="opciones">
+          <legend class="sr-only">Size</legend>
+          <label class="opcion"><input type="radio" name="op-lote-03" value="250" data-opcion checked><span>250 g</span></label><label class="opcion"><input type="radio" name="op-lote-03" value="125" data-opcion><span>125 g</span></label>
+        </fieldset><label class="campo">
+          <span class="sr-only">Grind</span>
+          <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
+        </label></div>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar aria-label="Quick buy: La Cumbrera"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Quick buy</span></button>
+      <button type="button" class="etiqueta__vuelta" data-vuelta aria-pressed="false" data-txt-frente="Back to the front" data-txt-reverso="See the back"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-girar"/></svg><span>See the back</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20La%20Cumbrera%20(lot%2003%2C%20250%20g%2C%20whole%20bean)%3A%20%E2%82%A113%2C750%0ATotal%3A%20%E2%82%A113%2C750%20(approx.%20US%2427)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
     </div>
   </article>
   </div>
@@ -397,7 +417,7 @@
     <h3 class="equipo__titulo">Brew it at home</h3>
     <p class="equipo__intro">If you do not have a chorreador yet, start here.</p>
     <div class="estante estante--equipo" data-estante>
-      <article class="producto producto--equipo" id="chorreador" data-producto="chorreador" style="--giro:1.1deg" aria-labelledby="n-chorreador">
+      <article class="producto producto--equipo" id="chorreador" data-producto="chorreador" style="--banda:var(--cereza-madura);--banda-texto:var(--papel-luz);--banda-hover:color-mix(in srgb,var(--cereza-madura) 85%,#0a0f1e);--giro:1.1deg" aria-labelledby="n-chorreador">
     <div class="producto__objeto producto__objeto--chorreador"><svg class="chorreador" viewBox="0 0 420 580" data-paso="1" aria-hidden="true" focusable="false">
   <defs><clipPath id="ch-bolsa-eq-en"><path d="M146 76C142 160 156 262 198 352Q210 370 222 352C264 262 278 160 274 76Z"/></clipPath>
   <clipPath id="ch-bolsa-eq-en-pi"><path d="M38 534h26L124 58h-22Z"/></clipPath><clipPath id="ch-bolsa-eq-en-pd"><path d="M356 534h26L318 58h-22Z"/></clipPath></defs>
@@ -441,35 +461,35 @@
       <h3 class="etiqueta__nombre" id="n-chorreador">Wooden chorreador with cloth filter</h3>
       <p class="etiqueta__desc">Pine stand and a cotton cloth filter. Makes one to three cups.</p>
       
-      <p class="precio"><b data-precio>₡12,000</b> <span data-usd>approx. US$24</span></p>
       <div class="compra">
+        <p class="precio"><b data-precio>₡12,000</b> <span data-usd>approx. US$24</span></p>
         <div class="cantidad" data-cantidad>
           <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
           <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
           <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
         </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Wooden%20chorreador%20with%20cloth%20filter%3A%20%E2%82%A112%2C000%0ATotal%3A%20%E2%82%A112%2C000%20(approx.%20US%2424)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
       </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Add to order</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Wooden%20chorreador%20with%20cloth%20filter%3A%20%E2%82%A112%2C000%0ATotal%3A%20%E2%82%A112%2C000%20(approx.%20US%2424)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
     </div>
   </article>
-<article class="producto producto--equipo" id="bolsas-tela" data-producto="bolsas-tela" style="--giro:-0.8deg" aria-labelledby="n-bolsas-tela">
+<article class="producto producto--equipo" id="bolsas-tela" data-producto="bolsas-tela" style="--banda:var(--honey);--banda-texto:var(--correo);--banda-hover:color-mix(in srgb,var(--honey) 85%,#fff);--giro:-0.8deg" aria-labelledby="n-bolsas-tela">
     <div class="producto__objeto producto__objeto--bolsas-tela"><svg class="tela-repuesto" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g transform="translate(84 24) rotate(-4)"><path class="ch-tela__cuerpo" d="M-44 14C-46 70-34 140-4 196Q0 204 4 196C34 140 46 70 44 14Z"/><g class="ch-pliegues"><path d="M-20 22C-22 80-12 150-2 190"/><path d="M20 22C22 80 12 150 2 190"/></g><ellipse class="ch-boca" cx="0" cy="12" rx="48" ry="7"/><ellipse class="ch-hueco" cx="0" cy="12.5" rx="40" ry="4"/><path class="ch-asa" d="M48 11C60 11 66 4 76 3C82 2 85 7 80 10"/></g><g transform="translate(150 24) rotate(5)"><path class="ch-tela__cuerpo" d="M-44 14C-46 70-34 140-4 196Q0 204 4 196C34 140 46 70 44 14Z"/><g class="ch-pliegues"><path d="M-20 22C-22 80-12 150-2 190"/><path d="M20 22C22 80 12 150 2 190"/></g><ellipse class="ch-boca" cx="0" cy="12" rx="48" ry="7"/><ellipse class="ch-hueco" cx="0" cy="12.5" rx="40" ry="4"/><path class="ch-asa" d="M48 11C60 11 66 4 76 3C82 2 85 7 80 10"/></g></svg></div>
     <div class="etiqueta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
       <h3 class="etiqueta__nombre" id="n-bolsas-tela">Spare cloth filters</h3>
       <p class="etiqueta__desc">Two cotton filters on a wire ring. Rinse them with water only.</p>
       
-      <p class="precio"><b data-precio>₡3,500</b> <span data-usd>approx. US$7</span></p>
       <div class="compra">
+        <p class="precio"><b data-precio>₡3,500</b> <span data-usd>approx. US$7</span></p>
         <div class="cantidad" data-cantidad>
           <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
           <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
           <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
         </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Spare%20cloth%20filters%20(2%20filters)%3A%20%E2%82%A13%2C500%0ATotal%3A%20%E2%82%A13%2C500%20(approx.%20US%247)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
       </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Add to order</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Spare%20cloth%20filters%20(2%20filters)%3A%20%E2%82%A13%2C500%0ATotal%3A%20%E2%82%A13%2C500%20(approx.%20US%247)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
     </div>
   </article>
     </div>
@@ -478,11 +498,11 @@
 <!-- ============ FIN: CÓMO CHORREAR ============ -->
 
 <!-- ============ INICIO: REGALO ============ -->
-<section class="regalo" id="regalo" data-tema="cafetal" aria-labelledby="t-regalo">
+<section class="regalo" id="regalo" data-tema="regalo" aria-labelledby="t-regalo">
   <div class="borde-aereo" aria-hidden="true"></div>
   <div class="sec regalo__sec">
     <h2 class="sec__titulo" id="t-regalo">A gift for travelers</h2>
-    <p class="sec__intro">A box to take the mountains home in your suitcase. It comes in the Cafetal palette, the colors of the coffee plant.</p>
+    <p class="sec__intro">A box to take the mountains home in your suitcase, wrapped like an airmail envelope.</p>
     <div class="regalo__grid">
       <div class="regalo__escena" data-caja>
         <div class="caja">
@@ -523,7 +543,7 @@
         </div>
         <button type="button" class="chip" data-abrir-caja aria-pressed="false" data-txt-abrir="Open the box" data-txt-cerrar="Close the box">Open the box</button>
       </div>
-      <article class="producto producto--regalo" id="caja-viajeros" data-producto="caja-viajeros" aria-labelledby="n-caja-viajeros">
+      <article class="producto producto--regalo" id="caja-viajeros" data-producto="caja-viajeros" style="--banda:var(--aereo);--banda-texto:var(--papel-luz);--banda-hover:color-mix(in srgb,var(--aereo) 85%,#0a0f1e)" aria-labelledby="n-caja-viajeros">
         <div class="etiqueta etiqueta--plana">
           <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
           <h3 class="etiqueta__nombre" id="n-caja-viajeros">Travelers’ gift box</h3>
@@ -532,16 +552,16 @@
         <span class="campo__etq">Grind</span>
         <span class="selector"><select data-molienda><option value="grano">Whole bean</option><option value="chorreador">Ground for chorreador</option><option value="filtro">Ground for pour-over (V60, Chemex)</option><option value="espresso">Ground for espresso</option></select></span>
       </label>
-      <p class="precio"><b data-precio>₡16,500</b> <span data-usd>approx. US$33</span></p>
       <div class="compra">
+        <p class="precio"><b data-precio>₡16,500</b> <span data-usd>approx. US$33</span></p>
         <div class="cantidad" data-cantidad>
           <button type="button" class="cantidad__btn" data-menos aria-label="Remove one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-menos"/></svg></button>
           <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Quantity" data-cant>
           <button type="button" class="cantidad__btn" data-mas aria-label="Add one"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg></button>
         </div>
-        <a class="boton boton--comprar" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Travelers%E2%80%99%20gift%20box%20(whole%20bean)%3A%20%E2%82%A116%2C500%0ATotal%3A%20%E2%82%A116%2C500%20(approx.%20US%2433)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener" data-comprar>Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
       </div>
-      <button type="button" class="agregar" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-mas"/></svg><span>Add to order</span></button>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-carrito"/></svg><span>Add to order</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="https://wa.me/50662652841?text=Hi%20Gloz%20Coffee%2C%20I%20would%20like%20to%20buy%3A%0A-%201%20%C3%97%20Travelers%E2%80%99%20gift%20box%20(whole%20bean)%3A%20%E2%82%A116%2C500%0ATotal%3A%20%E2%82%A116%2C500%20(approx.%20US%2433)%0ACould%20you%20confirm%20shipping%20and%20payment%3F" target="_blank" rel="noopener">Buy<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
         </div>
       </article>
     </div>
@@ -614,6 +634,8 @@
 
 <dialog class="boleta" id="boleta" aria-labelledby="t-boleta">
   <div class="boleta__papel">
+   <div class="boleta__hoja">
+    <svg class="boleta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-boleta-matasellos><use href="#matasellos"/></svg>
     <div class="boleta__cabeza">
       <h2 class="boleta__titulo" id="t-boleta">Your order</h2>
       <button type="button" class="boleta__cerrar" autofocus data-cerrar-pedido aria-label="Close"><svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-cerrar"/></svg></button>
@@ -622,24 +644,32 @@
     <p class="boleta__vacia" data-vacia>Your order is empty. Pick a coffee from the shelf.</p>
     <div class="boleta__pie" data-con-items>
       <p class="boleta__total"><span>Total</span><b data-total>₡0</b><span class="boleta__usd" data-total-usd></span></p>
-      <label class="campo campo--nota"><span class="campo__etq">Note for your order (optional)</span><textarea rows="2" maxlength="400" data-nota placeholder="Your name, where you are, or any request."></textarea></label>
-      <a class="boton boton--ancho" href="#" target="_blank" rel="noopener" data-enviar>Buy on WhatsApp<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
+      <fieldset class="envio">
+        <legend class="envio__titulo">Delivery details</legend>
+        <label class="campo campo--texto"><span class="campo__etq">Name</span><input type="text" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre" data-envio="nombre" placeholder="Who is the order for?"></label>
+        <p class="envio__error" id="e-nombre" data-error="nombre" hidden>Add your name so we can send your order.</p>
+        <label class="campo campo--texto"><span class="campo__etq">Delivery address</span><textarea name="direccion" rows="2" autocomplete="street-address" maxlength="300" required aria-describedby="e-direccion" data-envio="direccion" placeholder="Province, canton and directions. E.g.: 100 m north of the church."></textarea></label>
+        <p class="envio__error" id="e-direccion" data-error="direccion" hidden>Add the address so we know where to send it.</p>
+        <label class="campo campo--texto"><span class="campo__etq">Comment (optional)</span><textarea name="comentario" rows="2" maxlength="400" data-envio="comentario" placeholder="A delivery time, a gift note or any request."></textarea></label>
+      </fieldset>
+      <a class="boton boton--ancho boton--enviar" href="#" target="_blank" rel="noopener" data-enviar>Buy on WhatsApp<svg class="ico " aria-hidden="true" focusable="false"><use href="#ico-whatsapp"/></svg></a>
+      <button type="button" class="boleta__seguir" data-cerrar-pedido>Or keep shopping</button>
       <p class="boleta__aviso">WhatsApp opens with your order written out. We confirm shipping and payment.</p>
       <p class="boleta__enviado" data-enviado hidden>Already sent it? You can empty the order.</p>
       <button type="button" class="boleta__vaciar" data-vaciar>Empty the order</button>
     </div>
-    <svg class="boleta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-boleta-matasellos><use href="#matasellos" transform="rotate(-12 135 75)"/></svg>
+   </div>
   </div>
 </dialog>
 <p class="sr-only" aria-live="polite" data-aviso></p>
 <!-- ============ FIN: PEDIDO ============ -->
 
-<script type="application/json" id="catalogo">{"lang":"en","whatsapp":"50662652841","tc":505,"moliendas":{"grano":"whole bean","chorreador":"ground for chorreador","filtro":"ground for pour-over (V60, Chemex)","espresso":"ground for espresso"},"productos":{"lote-01":{"nombre":"Quebrada Fría","molienda":true,"banda":"--p-amarillo","opciones":{"125":{"precio":6900,"etiqueta":"125 g","detalle":"lot 01, 125 g"},"250":{"precio":12500,"etiqueta":"250 g","detalle":"lot 01, 250 g"}}},"lote-02":{"nombre":"Los Cipreses","molienda":true,"banda":"--p-natural","opciones":{"125":{"precio":6300,"etiqueta":"125 g","detalle":"lot 02, 125 g"},"250":{"precio":11500,"etiqueta":"250 g","detalle":"lot 02, 250 g"}}},"lote-03":{"nombre":"La Cumbrera","molienda":true,"banda":"--p-anaerobico","opciones":{"125":{"precio":7500,"etiqueta":"125 g","detalle":"lot 03, 125 g"},"250":{"precio":13750,"etiqueta":"250 g","detalle":"lot 03, 250 g"}}},"chorreador":{"nombre":"Wooden chorreador with cloth filter","molienda":false,"banda":"--honey","opciones":{"unico":{"precio":12000,"etiqueta":"","detalle":""}}},"bolsas-tela":{"nombre":"Spare cloth filters","molienda":false,"banda":"--honey","opciones":{"par":{"precio":3500,"etiqueta":"","detalle":"2 filters"}}},"caja-viajeros":{"nombre":"Travelers’ gift box","molienda":true,"banda":"--pintona","opciones":{"caja":{"precio":16500,"etiqueta":"","detalle":""}}}},"textos":{"quitar":"Remove","menos":"Remove one","mas":"Add one","cantidad":"Quantity","aprox":"approx.","articulos":["item","items"],"agregado":"Added to your order"}}</script>
+<script type="application/json" id="catalogo">{"lang":"en","whatsapp":"50662652841","tc":505,"moliendas":{"grano":"whole bean","chorreador":"ground for chorreador","filtro":"ground for pour-over (V60, Chemex)","espresso":"ground for espresso"},"productos":{"lote-01":{"nombre":"Quebrada Fría","molienda":true,"banda":"--p-amarillo","opciones":{"125":{"precio":6900,"etiqueta":"125 g","detalle":"lot 01, 125 g"},"250":{"precio":12500,"etiqueta":"250 g","detalle":"lot 01, 250 g"}}},"lote-02":{"nombre":"Los Cipreses","molienda":true,"banda":"--p-natural","opciones":{"125":{"precio":6300,"etiqueta":"125 g","detalle":"lot 02, 125 g"},"250":{"precio":11500,"etiqueta":"250 g","detalle":"lot 02, 250 g"}}},"lote-03":{"nombre":"La Cumbrera","molienda":true,"banda":"--p-anaerobico","opciones":{"125":{"precio":7500,"etiqueta":"125 g","detalle":"lot 03, 125 g"},"250":{"precio":13750,"etiqueta":"250 g","detalle":"lot 03, 250 g"}}},"chorreador":{"nombre":"Wooden chorreador with cloth filter","molienda":false,"banda":"--cereza-madura","opciones":{"unico":{"precio":12000,"etiqueta":"","detalle":""}}},"bolsas-tela":{"nombre":"Spare cloth filters","molienda":false,"banda":"--honey","opciones":{"par":{"precio":3500,"etiqueta":"","detalle":"2 filters"}}},"caja-viajeros":{"nombre":"Travelers’ gift box","molienda":true,"banda":"--aereo","opciones":{"caja":{"precio":16500,"etiqueta":"","detalle":""}}}},"textos":{"quitar":"Remove","menos":"Remove one","mas":"Add one","cantidad":"Quantity","aprox":"approx.","articulos":["item","items"],"agregado":"Added to your order"}}</script>
 <script src="../vendor/gsap.min.js" defer></script>
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../vendor/SplitText.min.js" defer></script>
 <script src="../vendor/lenis.min.js" defer></script>
-<script src="../js/pedido.js?v=20261127c" defer></script>
-<script src="../js/tienda.js?v=20261127c" defer></script>
+<script src="../js/pedido.js?v=20261127r" defer></script>
+<script src="../js/tienda.js?v=20261127r" defer></script>
 </body>
 </html>

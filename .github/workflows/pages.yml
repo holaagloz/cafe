@@ -1,0 +1,50 @@
+# Publica la tienda de Gloz Coffee (carpeta tienda-fase-3) en GitHub Pages.
+# Corre en cada push a main o master, o a mano desde la pestaña Actions.
+# Vuelve a armar las páginas con la dirección pública del sitio, para que la imagen al compartir funcione.
+name: Publicar tienda en GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'tienda-fase-3/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Armar las páginas con la dirección pública
+        working-directory: tienda-fase-3
+        env:
+          SITIO_URL: ${{ steps.pages.outputs.base_url }}/
+        run: node herramientas/armar.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tienda-fase-3
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

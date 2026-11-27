@@ -27,7 +27,7 @@ export const LOTES = [
     proceso: { es: 'Honey amarillo', en: 'Yellow honey' },
     notas: { es: 'durazno, panela y flor de naranjo', en: 'peach, panela and orange blossom' },
     tueste: { es: 'Filtro, claro-medio', en: 'Filter, light-medium' },
-    banda: '--p-amarillo', tinta: '--aereo',
+    banda: '--p-amarillo', bandaTexto: '--correo', tinta: '--aereo',
   },
   {
     id: '02', finca: 'Los Cipreses', lugar: 'San Marcos de Tarrazú', region: 'TARRAZÚ · SAN MARCOS', altitud: 1720,
@@ -35,7 +35,7 @@ export const LOTES = [
     proceso: { es: 'Natural', en: 'Natural' },
     notas: { es: 'fresa, cacao y vino tinto', en: 'strawberry, cacao and red wine' },
     tueste: { es: 'Chorreador y espresso, medio', en: 'Chorreador and espresso, medium' },
-    banda: '--p-natural', tinta: '--p-natural',
+    banda: '--p-natural', bandaTexto: '--papel-luz', tinta: '--p-natural',
   },
   {
     id: '03', finca: 'La Cumbrera', lugar: 'San Pablo de León Cortés', region: 'LEÓN CORTÉS', altitud: 1960,
@@ -43,13 +43,15 @@ export const LOTES = [
     proceso: { es: 'Anaeróbico', en: 'Anaerobic' },
     notas: { es: 'jazmín, mandarina y miel', en: 'jasmine, mandarin and honey' },
     tueste: { es: 'Filtro, claro', en: 'Filter, light' },
-    banda: '--p-anaerobico', tinta: '--p-anaerobico',
+    banda: '--p-anaerobico', bandaTexto: '--papel-luz', tinta: '--p-anaerobico',
   },
 ];
 
 const lote = (id) => LOTES.find((l) => l.id === id);
 
 // Precios de ejemplo, en colones.
+// banda: color de la base de la bolsa (o del objeto); pinta el botón del carrito y la línea del pedido.
+// bandaTexto: color de la letra sobre esa banda, con contraste AA.
 export const PRODUCTOS = [
   {
     id: 'lote-01', tipo: 'cafe', lote: lote('01'), molienda: true,
@@ -77,6 +79,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'chorreador', tipo: 'equipo', molienda: false,
+    banda: '--cereza-madura', bandaTexto: '--papel-luz', // la taza roja
     nombre: { es: 'Chorreador de madera con bolsa de tela', en: 'Wooden chorreador with cloth filter' },
     descripcion: {
       es: 'Soporte de pino y una bolsa de tela de algodón. Para una a tres tazas.',
@@ -86,6 +89,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'bolsas-tela', tipo: 'equipo', molienda: false,
+    banda: '--honey', bandaTexto: '--correo', // la madera del chorreador
     nombre: { es: 'Bolsas de tela de repuesto', en: 'Spare cloth filters' },
     descripcion: {
       es: 'Dos bolsas de algodón con su aro de alambre. Se lavan solo con agua.',
@@ -95,6 +99,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'caja-viajeros', tipo: 'regalo', molienda: true,
+    banda: '--aereo', bandaTexto: '--papel-luz', // la base azul de la caja
     nombre: { es: 'Caja para viajeros', en: 'Travelers’ gift box' },
     descripcion: {
       es: 'El lote 01 y el lote 03 en bolsas de 125 g, con una postal para escribir. En español e inglés.',

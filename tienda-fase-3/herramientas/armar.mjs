@@ -21,11 +21,13 @@ const P = createRequire(import.meta.url)('../js/pedido.js');
 const logoStudio = readFileSync(join(raiz, 'img/logo-gloz-studio.svg'), 'utf8').replace(' xmlns="http://www.w3.org/2000/svg"', '');
 
 // Dirección pública del sitio, con / al final (ej. https://usuario.github.io/gloz-coffee/).
-// Si la dejas vacía, la imagen para compartir usa una ruta relativa.
-const SITIO_URL = '';
+// En GitHub Pages la pone sola el flujo .github/workflows/pages.yml (variable SITIO_URL).
+// Si queda vacía, la imagen para compartir usa una ruta relativa.
+const sitioDeEntorno = (process.env.SITIO_URL || '').trim();
+const SITIO_URL = sitioDeEntorno ? sitioDeEntorno.replace(/\/*$/, '/') : '';
 
 // Súbelo cada vez que cambies CSS o JS, para que el navegador no use la versión vieja.
-const VERSION = '20261127c';
+const VERSION = '20261127r';
 
 const primeraMinuscula = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -48,7 +50,7 @@ const catalogoDe = (lang) => {
     productos: Object.fromEntries(PRODUCTOS.map((p) => [p.id, {
       nombre: p.nombre[lang],
       molienda: p.molienda,
-      banda: p.lote ? p.lote.banda : (p.tipo === 'regalo' ? '--pintona' : '--honey'),
+      banda: (p.lote || p).banda || '--honey',
       opciones: Object.fromEntries(p.opciones.map((o) => [o.id, {
         precio: o.precio,
         etiqueta: o.gramos ? `${o.gramos} g` : '',
@@ -80,7 +82,8 @@ for (const lang of ['es', 'en']) {
   const html = pagina({
     t, lang,
     raiz: lang === 'en' ? '../' : '',
-    otra: lang === 'en' ? { href: '../', lang: 'es' } : { href: 'en/', lang: 'en' },
+    // Con el archivo explícito: abierta con doble clic, una carpeta muestra su listado de archivos
+    otra: lang === 'en' ? { href: '../index.html', lang: 'es' } : { href: 'en/index.html', lang: 'en' },
     sitioUrl: SITIO_URL,
     version: VERSION,
     productos: PRODUCTOS, lotes: LOTES, moliendas: MOLIENDAS,

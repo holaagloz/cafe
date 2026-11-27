@@ -11,58 +11,93 @@ export function pagina({ t, lang, raiz, otra, sitioUrl, version, productos, lote
   const canon = sitioUrl ? `${sitioUrl}${lang === 'en' ? 'en/' : ''}` : '';
   const og = sitioUrl ? `${sitioUrl}img/og-gloz-coffee.jpg` : ruta('img/og-gloz-coffee.jpg');
   const precioTxt = (n) => P.colones(n, lang);
-  const usdTxt = (n) => `${tp.aprox} ${P.dolares(n, lang, catalogo.tc)}`;
+  // Color de la base de la bolsa (o del objeto) y de la letra que va encima.
+  // Al pasar el cursor: con letra oscura el botón se aclara, con letra clara se oscurece (así no pierde contraste).
+  const colores = (p) => {
+    const c = p.lote || p;
+    const hacia = c.bandaTexto === '--correo' ? '#fff' : '#0a0f1e';
+    return `--banda:var(${c.banda});--banda-texto:var(${c.bandaTexto});--banda-hover:color-mix(in srgb,var(${c.banda}) 85%,${hacia})`;
+  };
+  const usdTxt = (n) =>`${tp.aprox} ${P.dolares(n, lang, catalogo.tc)}`;
 
-  // --- controles comunes de compra (presentación, molienda, cantidad, botones) ---
-  const compra = (p, { claro = false } = {}) => {
+  // --- opciones de un café: presentación y molienda (en la etiqueta, sobre «Compra rápida») ---
+  const opcionesCafe = (p) => {
+    const presentaciones = p.opciones.length > 1 ? `<fieldset class="opciones">
+          <legend class="sr-only">${tp.presentacion}</legend>
+          ${p.opciones.map((o, i) => `<label class="opcion"><input type="radio" name="op-${p.id}" value="${o.id}" data-opcion${i === 0 ? ' checked' : ''}><span>${o.gramos} g</span></label>`).join('')}
+        </fieldset>` : '';
+    const molienda = p.molienda ? `<label class="campo">
+          <span class="sr-only">${tp.molienda}</span>
+          <span class="selector"><select data-molienda>${moliendas.map((m) => `<option value="${m.id}">${esc(m[lang])}</option>`).join('')}</select></span>
+        </label>` : '';
+    return `${presentaciones}${molienda}`;
+  };
+
+  // --- precio, cantidad y botón de equipos y caja de regalo ---
+  // Todo pasa por el panel del pedido. Sin JavaScript queda solo el enlace directo a WhatsApp.
+  const compra = (p) => {
     const op = p.opciones[0];
-    const varias = p.opciones.length > 1;
-    const presentaciones = varias ? `<fieldset class="opciones">
-        <legend class="campo__etq">${tp.presentacion}</legend>
-        ${p.opciones.map((o, i) => `<label class="opcion"><input type="radio" name="op-${p.id}" value="${o.id}" data-opcion${i === 0 ? ' checked' : ''}><span>${o.gramos} g</span></label>`).join('')}
-      </fieldset>` : '';
     const molienda = p.molienda ? `<label class="campo">
         <span class="campo__etq">${tp.molienda}</span>
         <span class="selector"><select data-molienda>${moliendas.map((m) => `<option value="${m.id}">${esc(m[lang])}</option>`).join('')}</select></span>
       </label>` : '';
-    return `${presentaciones}${molienda}
-      <p class="precio"><b data-precio>${precioTxt(op.precio)}</b> <span data-usd>${usdTxt(op.precio)}</span></p>
+    // precio y cantidad en una fila; debajo, el botón largo con el color del producto (igual que en los cafés)
+    return `${molienda}
       <div class="compra">
+        <p class="precio"><b data-precio>${precioTxt(op.precio)}</b> <span data-usd>${usdTxt(op.precio)}</span></p>
         <div class="cantidad" data-cantidad>
           <button type="button" class="cantidad__btn" data-menos aria-label="${tp.menos}">${icono('ico-menos')}</button>
           <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="${tp.cantidad}" data-cant>
           <button type="button" class="cantidad__btn" data-mas aria-label="${tp.mas}">${icono('ico-mas')}</button>
         </div>
-        <a class="boton boton--comprar" href="${esc(enlaceInicial(p))}" target="_blank" rel="noopener" data-comprar>${tp.comprar}${icono('ico-whatsapp')}</a>
       </div>
-      <button type="button" class="agregar" data-agregar>${icono('ico-mas')}<span>${tp.agregar}</span></button>`;
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar>${icono('ico-carrito')}<span>${tp.agregar}</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="${esc(enlaceInicial(p))}" target="_blank" rel="noopener">${tp.comprar}${icono('ico-whatsapp')}</a>`;
   };
 
-  // --- un café: la bolsa de pie en el estante y su etiqueta colgando ---
+  // --- un café: la bolsa de pie en el estante, con su reverso, y una etiqueta corta (nombre y precio) ---
   const cafe = (p, i) => {
     const l = p.lote;
-    return `<article class="producto" id="${p.id}" data-producto="${p.id}" style="--banda:var(${l.banda});--giro:${[-1.4, 1, -0.6][i % 3]}deg" aria-labelledby="n-${p.id}">
+    const op = p.opciones[0];
+    const nombre = esc(p.nombre[lang]);
+    return `<article class="producto producto--cafe" id="${p.id}" data-producto="${p.id}" style="${colores(p)};--giro:${[-1.4, 1, -0.6][i % 3]}deg" aria-labelledby="n-${p.id}">
     <div class="producto__objeto">
       <figure class="bolsa" data-bolsa>
-        <div class="bolsa__cara">
-          <span class="bolsa__sellado" aria-hidden="true"></span>
-          <span class="bolsa__valvula" aria-hidden="true"></span>
-          <div class="bolsa__etiqueta">${selloLote(l, lang)}</div>
-          <p class="bolsa__peso"><span data-peso>${p.opciones[0].gramos} g</span> · ${tp.grano}</p>
-          <span class="bolsa__banda" aria-hidden="true"></span>
+        <div class="bolsa__giro">
+          <div class="bolsa__cara">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <span class="bolsa__valvula" aria-hidden="true"></span>
+            <div class="bolsa__etiqueta">${selloLote(l, lang)}</div>
+            <p class="bolsa__peso"><span data-peso>${op.gramos} g</span> · ${tp.grano}</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
+          <div class="bolsa__cara bolsa__dorso">
+            <span class="bolsa__sellado" aria-hidden="true"></span>
+            <div class="dorso__etiqueta">
+                <p class="dorso__lote">${tp.lote} ${l.id} · ${esc(l.proceso[lang])}</p>
+                <p class="dorso__nombre">${nombre}</p>
+                <p class="dorso__notas">${esc(l.notas[lang])}</p>
+                <dl class="dorso__ficha">
+                  <div><dt>${tp.altitud}</dt><dd>${P.miles(l.altitud, lang)} ${tp.msnm}</dd></div>
+                  <div><dt>${tp.variedad}</dt><dd>${l.variedad}</dd></div>
+                  <div><dt>${tp.tueste}</dt><dd>${esc(l.tueste[lang])}</dd></div>
+                </dl>
+                <svg class="dorso__sello" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#sello-redondo"/></svg>
+            </div>
+            <p class="bolsa__peso" aria-hidden="true"><span data-peso>${op.gramos} g</span> · ${tp.grano}</p>
+            <span class="bolsa__banda" aria-hidden="true"></span>
+          </div>
         </div>
       </figure>
     </div>
-    <div class="etiqueta">
+    <div class="etiqueta etiqueta--corta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
-      <h3 class="etiqueta__nombre" id="n-${p.id}">${esc(p.nombre[lang])}</h3>
-      <p class="etiqueta__datos">${tp.lote} ${l.id} · ${esc(l.proceso[lang])} · ${P.miles(l.altitud, lang)} ${tp.msnm}</p>
-      <p class="etiqueta__notas">${esc(l.notas[lang])}</p>
-      <dl class="etiqueta__ficha">
-        <div><dt>${tp.variedad}</dt><dd>${l.variedad}</dd></div>
-        <div><dt>${tp.tueste}</dt><dd>${esc(l.tueste[lang])}</dd></div>
-      </dl>
-      ${compra(p)}
+      <h3 class="etiqueta__nombre" id="n-${p.id}">${nombre}</h3>
+      <p class="etiqueta__precio"><b data-precio>${precioTxt(op.precio)}</b> <span data-usd>${usdTxt(op.precio)}</span></p>
+      <div class="etiqueta__opciones">${opcionesCafe(p)}</div>
+      <button type="button" class="boton boton--banda boton--rapida" data-agregar aria-label="${tp.rapida}: ${nombre}">${icono('ico-carrito')}<span>${tp.rapida}</span></button>
+      <button type="button" class="etiqueta__vuelta" data-vuelta aria-pressed="false" data-txt-frente="${tp.frente}" data-txt-reverso="${tp.pista}">${icono('ico-girar')}<span>${tp.pista}</span></button>
+      <a class="boton boton--banda boton--rapida sin-js" href="${esc(enlaceInicial(p))}" target="_blank" rel="noopener">${tp.comprar}${icono('ico-whatsapp')}</a>
     </div>
   </article>`;
   };
@@ -70,7 +105,7 @@ export function pagina({ t, lang, raiz, otra, sitioUrl, version, productos, lote
   // --- equipo para chorrear: el objeto dibujado y su etiqueta ---
   const equipo = (p, i) => {
     const dibujo = p.id === 'chorreador' ? chorreador({ id: `eq-${lang}`, paso: 1 }) : bolsasTela();
-    return `<article class="producto producto--equipo" id="${p.id}" data-producto="${p.id}" style="--giro:${[1.1, -0.8][i % 2]}deg" aria-labelledby="n-${p.id}">
+    return `<article class="producto producto--equipo" id="${p.id}" data-producto="${p.id}" style="${colores(p)};--giro:${[1.1, -0.8][i % 2]}deg" aria-labelledby="n-${p.id}">
     <div class="producto__objeto producto__objeto--${p.id}">${dibujo}</div>
     <div class="etiqueta">
       <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
@@ -201,7 +236,7 @@ ${sprite()}
 <!-- ============ FIN: CÓMO CHORREAR ============ -->
 
 <!-- ============ INICIO: REGALO ============ -->
-<section class="regalo" id="regalo" data-tema="cafetal" aria-labelledby="t-regalo">
+<section class="regalo" id="regalo" data-tema="regalo" aria-labelledby="t-regalo">
   <div class="borde-aereo" aria-hidden="true"></div>
   <div class="sec regalo__sec">
     <h2 class="sec__titulo" id="t-regalo">${t.regalo.titulo}</h2>
@@ -231,7 +266,7 @@ ${sprite()}
         </div>
         <button type="button" class="chip" data-abrir-caja aria-pressed="false" data-txt-abrir="${t.regalo.abrir}" data-txt-cerrar="${t.regalo.cerrar}">${t.regalo.abrir}</button>
       </div>
-      <article class="producto producto--regalo" id="${caja.id}" data-producto="${caja.id}" aria-labelledby="n-${caja.id}">
+      <article class="producto producto--regalo" id="${caja.id}" data-producto="${caja.id}" style="${colores(caja)}" aria-labelledby="n-${caja.id}">
         <div class="etiqueta etiqueta--plana">
           <svg class="etiqueta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false"><use href="#matasellos"/></svg>
           <h3 class="etiqueta__nombre" id="n-${caja.id}">${esc(caja.nombre[lang])}</h3>
@@ -304,6 +339,8 @@ ${sprite()}
 
 <dialog class="boleta" id="boleta" aria-labelledby="t-boleta">
   <div class="boleta__papel">
+   <div class="boleta__hoja">
+    <svg class="boleta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-boleta-matasellos><use href="#matasellos"/></svg>
     <div class="boleta__cabeza">
       <h2 class="boleta__titulo" id="t-boleta">${t.boleta.titulo}</h2>
       <button type="button" class="boleta__cerrar" autofocus data-cerrar-pedido aria-label="${t.boleta.cerrar}">${icono('ico-cerrar')}</button>
@@ -312,13 +349,21 @@ ${sprite()}
     <p class="boleta__vacia" data-vacia>${esc(t.boleta.vacia)}</p>
     <div class="boleta__pie" data-con-items>
       <p class="boleta__total"><span>${t.boleta.total}</span><b data-total>₡0</b><span class="boleta__usd" data-total-usd></span></p>
-      <label class="campo campo--nota"><span class="campo__etq">${t.boleta.nota}</span><textarea rows="2" maxlength="400" data-nota placeholder="${esc(t.boleta.notaAyuda)}"></textarea></label>
-      <a class="boton boton--ancho" href="#" target="_blank" rel="noopener" data-enviar>${t.boleta.enviar}${icono('ico-whatsapp')}</a>
+      <fieldset class="envio">
+        <legend class="envio__titulo">${t.boleta.envio}</legend>
+        <label class="campo campo--texto"><span class="campo__etq">${t.boleta.nombre}</span><input type="text" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre" data-envio="nombre" placeholder="${esc(t.boleta.nombreAyuda)}"></label>
+        <p class="envio__error" id="e-nombre" data-error="nombre" hidden>${esc(t.boleta.nombreFalta)}</p>
+        <label class="campo campo--texto"><span class="campo__etq">${t.boleta.direccion}</span><textarea name="direccion" rows="2" autocomplete="street-address" maxlength="300" required aria-describedby="e-direccion" data-envio="direccion" placeholder="${esc(t.boleta.direccionAyuda)}"></textarea></label>
+        <p class="envio__error" id="e-direccion" data-error="direccion" hidden>${esc(t.boleta.direccionFalta)}</p>
+        <label class="campo campo--texto"><span class="campo__etq">${t.boleta.comentario}</span><textarea name="comentario" rows="2" maxlength="400" data-envio="comentario" placeholder="${esc(t.boleta.comentarioAyuda)}"></textarea></label>
+      </fieldset>
+      <a class="boton boton--ancho boton--enviar" href="#" target="_blank" rel="noopener" data-enviar>${t.boleta.enviar}${icono('ico-whatsapp')}</a>
+      <button type="button" class="boleta__seguir" data-cerrar-pedido>${t.boleta.seguir}</button>
       <p class="boleta__aviso">${esc(t.boleta.aviso)}</p>
       <p class="boleta__enviado" data-enviado hidden>${esc(t.boleta.enviado)}</p>
       <button type="button" class="boleta__vaciar" data-vaciar>${t.boleta.vaciar}</button>
     </div>
-    <svg class="boleta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-boleta-matasellos><use href="#matasellos" transform="rotate(-12 135 75)"/></svg>
+   </div>
   </div>
 </dialog>
 <p class="sr-only" aria-live="polite" data-aviso></p>

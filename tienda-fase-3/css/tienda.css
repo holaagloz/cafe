@@ -28,6 +28,8 @@
   --cereza-madura:#C71926;
   --pintona:#F4B740;
   --cereza-verde:#3E7547;
+  /* Papel claro de la barra flotante del pedido */
+  --sobre:#FBF8F2;
 
   /* Página: azul vía aérea */
   --fondo:var(--aereo);
@@ -72,21 +74,18 @@
   --t-hover:.45s;
 }
 
-/* Caja de regalo y piezas de temporada: paleta Cafetal */
-[data-tema="cafetal"]{
-  --fondo:var(--verde);
-  --fondo-2:var(--grano);
-  --filete:#3E7547;
-  --texto-2:#D3E2C6;
+/* Caja de regalo: rojo cereza, como un sobre de regalo (crema sobre rojo 5,8:1) */
+[data-tema="regalo"]{
+  --fondo:#A51E2A;
+  --fondo-2:#8E1A24;
+  --filete:#E39A9A;         /* bordes de controles, 3,3:1 sobre el rojo */
+  --texto-2:#F6DCD4;        /* 5,7:1 */
   --acento:var(--pintona);
   --acento-texto:var(--pintona);
-  --sombra:rgba(6,24,10,.5);
-  --cta:var(--pintona);
-  --cta-hover:#F8CB6E;
-  --cta-texto:#3A1F12;
+  --sombra:rgba(48,6,10,.45);
   --matasellos:var(--cereza-madura);
-  --borde-1:var(--cereza-madura);
-  --borde-2:var(--grano);
+  --borde-1:var(--aereo);
+  --borde-2:var(--cereza-madura);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -226,8 +225,11 @@ html:not(.js) .barra__pedido{display:none}
 /* ============ FIN: SELLO Y BOLSA ============ */
 
 /* ============ INICIO: ESTANTE ============ */
-.estante{--bolsa-h:clamp(240px,62vw,290px);--tabla:22px;--gap:clamp(1.5rem,3vw,3rem);display:grid;grid-template-columns:minmax(0,1fr);gap:4rem var(--gap)}
+.estante{--bolsa-h:clamp(310px,88vw,350px);--tabla:22px;--gap:clamp(1.5rem,3vw,3rem);display:grid;grid-template-columns:minmax(0,1fr);gap:4rem var(--gap)}
+.estante--equipo{--bolsa-h:clamp(240px,62vw,290px)}
 .producto{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+/* con la molienda abierta, la tarjeta pasa al frente para que su lista no quede detrás de la bolsa siguiente */
+.producto:has(.selector.is-abierto){z-index:10}
 .producto__objeto{position:relative;z-index:1;width:100%;height:var(--bolsa-h);display:flex;align-items:flex-end;justify-content:center}
 .producto .bolsa{width:calc(var(--bolsa-h) * .68)}
 .producto[data-gramos="125"] .bolsa{scale:.82}
@@ -265,7 +267,7 @@ html:not(.js) .barra__pedido{display:none}
 .opcion{position:relative}
 .opcion input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .opcion span{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 1.05rem;border:1.5px dashed rgba(42,26,18,.55);border-radius:2px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.opcion input:checked+span{border-style:solid;border-color:var(--tinta);background:var(--tinta);color:var(--papel)}
+.opcion input:checked+span{border-style:solid;border-color:var(--aereo);background:var(--aereo);color:var(--papel)}
 .opcion input:focus-visible+span{outline:2px solid var(--honey);outline-offset:3px}
 .opcion:hover input:not(:checked)+span{border-color:var(--tinta)}
 .campo{display:block;margin-top:.9rem}
@@ -274,32 +276,116 @@ html:not(.js) .barra__pedido{display:none}
 .selector select{appearance:none;width:100%;min-height:var(--tap);padding:0 2.4rem 0 .8rem;background:transparent;border:1px solid rgba(42,26,18,.4);border-radius:2px;color:var(--tinta);font-size:.9375rem;cursor:pointer}
 .selector select:hover{border-color:var(--tinta)}
 .selector select:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+/* Con JavaScript el <select> se oculta y lo reemplaza un botón con su lista (ver tienda.js, 2a):
+   la lista nunca es más ancha que el selector y, como no es un campo de texto, iOS no acerca la página. */
+.selector.is-propio select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.selector__boton{display:flex;align-items:center;width:100%;min-height:var(--tap);padding:.35rem 2.4rem .35rem .8rem;background:transparent;border:1px solid rgba(42,26,18,.4);border-radius:2px;color:var(--tinta);font:inherit;font-size:.9375rem;line-height:1.2;text-align:left;cursor:pointer;transition:border-color var(--t-hover) var(--ease)}
+.selector__boton:hover,.selector.is-abierto .selector__boton{border-color:var(--tinta)}
+.selector__boton:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.selector.is-abierto::after{translate:0 -30%;rotate:225deg}
+.selector__lista{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.25rem 0;list-style:none;background:var(--papel);border:1px solid var(--tinta);border-radius:2px;box-shadow:0 8px 18px rgba(10,15,30,.28);color:var(--tinta);font-size:.9375rem;line-height:1.25;text-align:left}
+.selector__lista[hidden]{display:none}
+.selector__lista li{position:relative;display:flex;align-items:center;min-height:var(--tap);padding:.4rem .7rem .4rem 1.6rem;cursor:pointer;overflow-wrap:anywhere}
+.selector__lista li:hover,.selector__lista li:focus{background:rgba(42,26,18,.08);outline:none}
+.selector__lista li:focus-visible{box-shadow:inset 0 0 0 2px var(--honey)}
+.selector__lista li[aria-selected="true"]{font-weight:600}
+.selector__lista li[aria-selected="true"]::before{content:"";position:absolute;left:.65rem;top:50%;width:.3rem;height:.6rem;border-right:1.5px solid var(--cereza);border-bottom:1.5px solid var(--cereza);translate:0 -65%;rotate:45deg}
 .precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:1.1rem 0 .8rem;font-variant-numeric:tabular-nums}
 .precio b{font-size:1.5rem;font-weight:600;font-stretch:88%;letter-spacing:.01em}
 .precio span{font-size:.8125rem;color:var(--tinta-2)}
-.compra{display:flex;gap:.6rem}
+.compra{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;margin-top:1.1rem}
+.compra .precio{margin:0;min-width:0;row-gap:0}
 .cantidad{display:flex;flex:none;border:1px solid rgba(42,26,18,.4);border-radius:2px}
 .cantidad__btn{display:grid;place-items:center;width:var(--tap);min-height:var(--tap);padding:0;background:none;border:0;color:var(--tinta);cursor:pointer;transition:background-color .2s}
 .cantidad__btn:hover{background:rgba(42,26,18,.08)}
 .cantidad__btn .ico{width:1rem;height:1rem}
 .cantidad input{width:2.5rem;padding:0;border:0;border-inline:1px solid rgba(42,26,18,.25);background:none;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tinta);-moz-appearance:textfield;appearance:textfield}
 .cantidad input::-webkit-inner-spin-button,.cantidad input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.boton--comprar{flex:1;padding-inline:1rem}
-.agregar{display:inline-flex;align-items:center;gap:.45rem;min-height:var(--tap);margin-top:.5rem;padding:0;background:none;border:0;color:var(--tinta);font-weight:600;font-size:.9375rem;cursor:pointer;text-decoration:underline;text-decoration-color:var(--honey);text-decoration-thickness:1.5px;text-underline-offset:.3em}
-.agregar .ico{width:1rem;height:1rem;color:var(--honey)}
-.agregar:hover{text-decoration-color:var(--tinta)}
-.agregar.is-hecho .ico{animation:hecho .5s var(--ease)}
-@keyframes hecho{40%{scale:1.5;rotate:90deg}}
-html:not(.js) .agregar{display:none}
-.producto.is-saltando .bolsa,.producto.is-saltando .producto__objeto>svg{animation:salto .5s var(--ease)}
-@keyframes salto{30%{translate:0 -14px}60%{translate:0 0}75%{translate:0 -4px}}
+/* Todo pasa por el panel del pedido; sin JavaScript solo queda el enlace directo a WhatsApp */
+html:not(.js) [data-agregar]{display:none}
+html.js .sin-js{display:none}
+
+/* ----- tarjeta de un café: nombre y precio; el reverso de la bolsa trae la ficha ----- */
+.producto--cafe .bolsa{perspective:1100px}
+.bolsa__giro{position:relative;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.bolsa__giro .bolsa__cara{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* El reverso es la misma bolsa azul con una etiqueta de papel del mismo tamaño y en el mismo lugar que el
+   sello del frente (66 % del ancho, proporción 480:600) y el mismo peso abajo. La etiqueta es su propio
+   contenedor: lo de adentro se mide en cqi de la etiqueta, así las tres salen idénticas. */
+.bolsa__dorso{position:absolute;inset:0;aspect-ratio:auto;transform:rotateY(180deg)}
+.dorso__etiqueta{position:relative;isolation:isolate;container-type:inline-size;flex:none;width:66%;aspect-ratio:480/600;margin-top:22%;display:flex;flex-direction:column;padding:4.9cqi 4.9cqi 4.2cqi;color:var(--tinta);text-align:left;filter:drop-shadow(0 2px 3px rgba(8,14,40,.35))}
+/* el papel con dentado en las cuatro orillas; la sombra queda en el contenedor para que la máscara no la corte */
+.dorso__etiqueta::before{content:"";position:absolute;inset:0;z-index:-1;--r:3px;--s:9px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%),var(--papel);
+  -webkit-mask:radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+  mask:radial-gradient(circle var(--r) at 50% 0,#0000 97%,#000) 0 0/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 50% 100%,#0000 97%,#000) 0 100%/var(--s) var(--s) round no-repeat,radial-gradient(circle var(--r) at 0 50%,#0000 97%,#000) 0 0/var(--s) var(--s) no-repeat round,radial-gradient(circle var(--r) at 100% 50%,#0000 97%,#000) 100% 0/var(--s) var(--s) no-repeat round,linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat}
+/* marco fino de tinta, como el sello del frente */
+.dorso__etiqueta::after{content:"";position:absolute;inset:3.7cqi;z-index:-1;border:1px solid rgba(42,26,18,.55);pointer-events:none}
+.dorso__lote{display:flex;align-items:center;gap:2.3cqi;margin:0;font-size:5.1cqi;font-weight:500;font-stretch:76%;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;color:var(--tinta-2)}
+.dorso__lote::before{content:"";flex:none;width:4.1cqi;height:4.1cqi;background:var(--banda)}
+.dorso__nombre{margin:2.5cqi 0 0;padding-bottom:3cqi;border-bottom:1px solid rgba(42,26,18,.3);font-family:var(--f-serif);font-size:10.6cqi;line-height:1.05;letter-spacing:-.005em;white-space:nowrap}
+.dorso__notas{margin:3cqi 0 0;padding-right:19.5cqi;min-height:2.36em;font-family:var(--f-serif);font-style:italic;font-size:7.1cqi;line-height:1.18;color:var(--cereza);text-wrap:balance}
+.dorso__ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1cqi 3.4cqi;margin:auto 0 0;padding-top:2.8cqi;border-top:1px dotted rgba(42,26,18,.45);font-size:5.6cqi;line-height:1.25;font-variant-numeric:tabular-nums}
+.dorso__ficha div{display:contents}
+.dorso__ficha dt{padding-top:.35cqi;font-size:4.5cqi;font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+.dorso__ficha dd{margin:0;font-stretch:90%}
+.dorso__sello{position:absolute;top:33%;right:4.6cqi;width:20.7cqi;height:auto;color:var(--cereza);opacity:.75;mix-blend-mode:multiply;rotate:-14deg;pointer-events:none}
+
+/* la bolsa da la vuelta con el cursor encima, con el foco del teclado o con un toque */
+.producto--cafe.is-vuelta .bolsa__giro{transform:rotateY(180deg)}
+.producto--cafe.is-vuelta[data-gramos="125"] .bolsa{scale:1}
+@media (hover:hover){
+  .producto--cafe .producto__objeto:hover .bolsa__giro{transform:rotateY(180deg)}
+  .producto--cafe[data-gramos="125"] .producto__objeto:hover .bolsa{scale:1}
+}
+.producto--cafe .producto__objeto:has(:focus-visible) .bolsa__giro{transform:rotateY(180deg)}
+.producto--cafe[data-gramos="125"] .producto__objeto:has(:focus-visible) .bolsa{scale:1}
+/* En celular (html.giro-plano) no hay 3D: el celular dibuja lo que gira en 3D como una imagen de baja
+   resolución y el sello se pixelaba. La bolsa se angosta hasta cerrarse (.is-girando), cambia de cara y se
+   vuelve a abrir (.is-abriendo); todo en plano, así queda nítida en cada cuadro. */
+.giro-plano .producto--cafe .bolsa{perspective:none}
+.giro-plano .producto--cafe .producto__objeto .bolsa__giro{transform-style:flat;transform:none;transition:none}
+.giro-plano .producto--cafe .bolsa__cara{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+.giro-plano .producto--cafe:not(.is-vuelta) .bolsa__dorso,
+.giro-plano .producto--cafe.is-vuelta .bolsa__cara:not(.bolsa__dorso){visibility:hidden}
+.giro-plano .producto--cafe.is-girando .producto__objeto .bolsa__giro{transform:scaleX(0);transition:transform .26s cubic-bezier(.5,0,.75,0)}
+.giro-plano .producto--cafe.is-abriendo .producto__objeto .bolsa__giro{transition:transform .36s var(--ease)}
+
+/* El botón del carrito lleva el color de la base de su producto (--banda) y la letra que contrasta con él */
+.boton--banda{background:var(--banda,var(--cta));color:var(--banda-texto,var(--cta-texto));box-shadow:inset 0 -3px 0 rgba(10,15,30,.18)}
+.boton--banda:hover{background:var(--banda-hover,var(--cta-hover))}
+.boton--banda:active{box-shadow:inset 0 -1px 0 rgba(10,15,30,.18)}
+.boton--banda .ico{transition:translate var(--t-hover) var(--ease)}
+.boton--banda:hover .ico{translate:.15rem 0}
+
+/* etiqueta corta de un café: nombre, precio y el botón largo de compra rápida */
+.etiqueta--corta{width:min(100%,19rem);padding:2rem 1.2rem 1.2rem;text-align:center}
+.etiqueta--corta .etiqueta__nombre{font-size:clamp(1.35rem,1.2rem + .5vw,1.55rem)}
+.etiqueta__precio{margin:.4rem 0 0;font-variant-numeric:tabular-nums}
+.etiqueta__precio b{font-size:1.3rem;font-weight:600;font-stretch:88%}
+.etiqueta__precio span{margin-left:.4rem;font-size:.8rem;color:var(--tinta-2)}
+.boton--rapida{width:100%;min-height:3rem;margin-top:.95rem;gap:.6rem;font-size:.9375rem}
+/* presentación (250 g y 125 g en una fila) y molienda debajo, del mismo ancho y alto que «Compra rápida» */
+.etiqueta__opciones{display:grid;gap:.6rem;margin-top:.95rem}
+.etiqueta__opciones .opciones{flex-wrap:nowrap;gap:.6rem;margin:0}
+.etiqueta__opciones .opcion{flex:1}
+.etiqueta__opciones .opcion span{justify-content:center;width:100%;min-height:3rem;padding:0 .5rem;font-size:.9375rem}
+.etiqueta__opciones .campo{margin:0}
+.etiqueta__opciones .selector select,.etiqueta__opciones .selector__boton{min-height:3rem}
+.boton--rapida .ico{width:1.25rem;height:1.25rem}
+/* en pantallas táctiles: un botón para dar vuelta la bolsa (además de tocarla) */
+.etiqueta__vuelta{display:none;align-items:center;justify-content:center;gap:.45rem;width:100%;min-height:var(--tap);margin-top:.3rem;padding:0;background:none;border:0;color:var(--tinta-2);font-size:.875rem;cursor:pointer}
+.etiqueta__vuelta span{text-decoration:underline;text-decoration-color:rgba(42,26,18,.4);text-underline-offset:.25em}
+.etiqueta__vuelta .ico{width:1.05rem;height:1.05rem;transition:rotate .6s var(--ease)}
+.etiqueta__vuelta[aria-pressed="true"] .ico{rotate:180deg}
+.etiqueta__vuelta:focus-visible{outline-color:var(--honey)}
+@media (hover:none){html.js .etiqueta__vuelta{display:flex}}
 
 @media (min-width:760px){
-  .estante{--bolsa-h:clamp(230px,24vw,290px);grid-template-columns:repeat(3,minmax(0,1fr))}
+  .estante{--bolsa-h:clamp(300px,26vw,340px);grid-template-columns:repeat(3,minmax(0,1fr))}
   .producto:not(.producto--regalo)::before{left:calc(var(--gap) / -2 - 1px);right:calc(var(--gap) / -2 - 1px)}
   .producto:first-child::before{left:-100vw}
   .producto:last-child::before{right:-100vw}
-  .estante--equipo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:52rem}
+  .estante--equipo{--bolsa-h:clamp(230px,24vw,290px);grid-template-columns:repeat(2,minmax(0,1fr));max-width:52rem}
 }
 .producto__objeto--chorreador .chorreador{height:100%;width:auto;filter:drop-shadow(0 8px 10px rgba(8,14,40,.35))}
 .producto__objeto--bolsas-tela .tela-repuesto{height:86%;width:auto;filter:drop-shadow(0 8px 10px rgba(8,14,40,.35))}
@@ -404,22 +490,22 @@ html:not(.js) .agregar{display:none}
 .regalo__grid{display:grid;gap:3rem;align-items:center}
 .regalo__escena{display:grid;gap:1.25rem;justify-items:start;perspective:1400px}
 .caja{position:relative;width:min(100%,36rem);justify-self:center}
-.caja__base{background:var(--grano);padding:6%;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(237,227,204,.15),0 10px 16px rgba(6,24,10,.4)}
-.caja__dentro{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:5%;align-items:end;background:rgba(0,0,0,.2);padding:6% 5%;border-radius:2px}
+.caja__base{background:linear-gradient(90deg,rgba(10,18,50,.25),rgba(10,18,50,0) 12%,rgba(10,18,50,0) 88%,rgba(10,18,50,.25)),var(--aereo);padding:6%;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(237,227,204,.15),0 10px 16px var(--sombra)}
+.caja__dentro{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:5%;align-items:end;background:rgba(10,18,50,.38);padding:6% 5%;border-radius:2px}
 .mini-bolsa{position:relative;aspect-ratio:.66;border-radius:3px 3px 7px 7px;overflow:hidden;background:linear-gradient(90deg,rgba(10,18,50,.3),transparent 15%,transparent 85%,rgba(10,18,50,.3)),var(--aereo);display:flex;align-items:center;justify-content:center}
 .mini-bolsa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:var(--banda)}
 .mini-bolsa span{padding:.3em .4em;background:var(--papel);color:var(--tinta);font-size:clamp(8px,1.6vw,11px);font-stretch:80%;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.postal{position:relative;align-self:center;background:var(--papel);color:var(--tinta);padding:7% 7% 6%;rotate:-3deg;aspect-ratio:1.45;box-shadow:0 8px 12px rgba(6,24,10,.35)}
+.postal{position:relative;align-self:center;background:var(--papel);color:var(--tinta);padding:7% 7% 6%;rotate:-3deg;aspect-ratio:1.45;box-shadow:0 8px 12px rgba(10,15,30,.35)}
 .postal__sello{position:absolute;top:7%;right:6%;width:22%}
 .postal__matasellos{position:absolute;top:9%;right:12%;width:46%;color:var(--cereza-madura);mix-blend-mode:multiply;overflow:visible}
-.postal__frase{margin:24% 0 0;width:62%;font-family:var(--f-serif);font-style:italic;font-size:clamp(9px,1.7vw,14px);line-height:1.25;color:var(--grano)}
+.postal__frase{margin:24% 0 0;width:62%;font-family:var(--f-serif);font-style:italic;font-size:clamp(9px,1.7vw,14px);line-height:1.25;color:var(--aereo)}
 .postal__frase span{display:block}
 .caja__tapa{position:absolute;inset:0;z-index:2;transform-origin:50% 0;transition:transform 1s var(--ease-io),box-shadow 1s var(--ease-io)}
-.caja__borde{height:100%;padding:4.5%;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--cereza-madura) 0 14px,var(--papel) 14px 19px,var(--grano) 19px 33px,var(--papel) 33px 38px);box-shadow:0 10px 16px rgba(6,24,10,.4)}
+.caja__borde{height:100%;padding:4.5%;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--aereo) 0 14px,var(--papel) 14px 19px,var(--cereza-madura) 19px 33px,var(--papel) 33px 38px);box-shadow:0 10px 16px var(--sombra)}
 .caja__cara{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:4%;background:var(--papel);color:var(--tinta);text-align:center}
 .caja__sello{width:clamp(3rem,10vw,5rem);height:auto;color:var(--cereza-madura)}
 .caja__nombre{margin:.3rem 0 0;font-family:var(--f-grab);font-size:clamp(1.1rem,.8rem + 1.6vw,2rem);letter-spacing:.14em}
-.caja__lema{margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(.8rem,.7rem + .5vw,1.05rem);line-height:1.3;color:var(--grano)}
+.caja__lema{margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(.8rem,.7rem + .5vw,1.05rem);line-height:1.3;color:var(--aereo)}
 .caja__lema span{display:block}
 .caja__contiene{margin:.2rem 0 0;font-size:clamp(.6rem,.55rem + .3vw,.75rem);font-stretch:80%;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
 .caja-abierta .caja__tapa{transform:translateY(-8%) rotateX(80deg)}
@@ -480,53 +566,78 @@ html:not(.js) .caja__tapa,html:not(.js) [data-abrir-caja]{display:none}
 /* ============ FIN: CIERRE ============ */
 
 /* ============ INICIO: PEDIDO ============ */
-.flotante{position:fixed;z-index:15;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.55rem .55rem .55rem 1rem;color:var(--tinta);filter:drop-shadow(0 10px 14px rgba(8,14,40,.45));transition:translate .45s var(--ease),opacity .45s var(--ease)}
-.flotante::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--papel);-webkit-mask:radial-gradient(circle 3.5px at 50% 0,#0000 96%,#000) 0 0/11px 100% repeat-x;mask:radial-gradient(circle 3.5px at 50% 0,#0000 96%,#000) 0 0/11px 100% repeat-x}
+.flotante{position:fixed;z-index:15;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.55rem .55rem .55rem 1rem;color:var(--correo);filter:drop-shadow(0 10px 14px rgba(8,14,40,.45));transition:translate .45s var(--ease),opacity .45s var(--ease)}
+.flotante::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sobre);-webkit-mask:radial-gradient(circle 3.5px at 50% 0,#0000 96%,#000) 0 0/11px 100% repeat-x;mask:radial-gradient(circle 3.5px at 50% 0,#0000 96%,#000) 0 0/11px 100% repeat-x}
 .flotante[hidden]{display:flex;translate:0 150%;opacity:0;pointer-events:none;visibility:hidden}
 .flotante__resumen{margin:0;font-size:.875rem;font-variant-numeric:tabular-nums}
 .flotante__resumen b{font-weight:700}
 @media (min-width:900px){.flotante{left:auto;right:var(--margen);width:25rem}}
 
-.boleta{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--tinta);overflow:hidden}
+/* El panel es una etiqueta colgante grande: el mismo papel, el mismo dentado arriba, la misma tinta
+   y letras, y el matasellos de las etiquetas selladas, en grande. La página de atrás no se desplaza. */
+html.sin-scroll{overflow:hidden}
+html.sin-scroll body{padding-right:var(--hueco,0px)}
+html.sin-scroll .barra{right:var(--hueco,0px)}
+.boleta{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--tinta);overflow:hidden;overflow:clip}
+/* clip y no solo hidden: el foco inicial (botón cerrar, aún fuera de pantalla) desplazaba el diálogo y el panel brincaba */
 .boleta::backdrop{background:rgba(10,16,40,.55)}
-.boleta__papel{position:absolute;left:0;right:0;bottom:0;max-height:90svh;overflow-y:auto;overscroll-behavior:contain;padding:1.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));background:var(--papel);
+/* la sombra va en el contenedor porque la máscara del papel la recortaría */
+.boleta__papel{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:90svh;filter:drop-shadow(0 -8px 16px rgba(10,15,30,.35))}
+.boleta__hoja{position:relative;isolation:isolate;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2rem 1.35rem calc(1.25rem + env(safe-area-inset-bottom));background:var(--papel);scrollbar-width:thin;scrollbar-color:rgba(42,26,18,.3) transparent;
   -webkit-mask:radial-gradient(circle 4px at 50% 0,#0000 96%,#000) 0 0/12px 100% repeat-x;mask:radial-gradient(circle 4px at 50% 0,#0000 96%,#000) 0 0/12px 100% repeat-x}
 .boleta[open] .boleta__papel{animation:boleta-sube .5s var(--ease)}
 @keyframes boleta-sube{from{translate:0 100%}}
 @media (min-width:700px){
-  .boleta__papel{left:auto;top:0;width:min(100%,28rem);max-height:none;padding:2rem 1.75rem;
+  .boleta__papel{top:0;left:auto;right:0;width:min(100%,28rem);max-height:none;filter:drop-shadow(-10px 0 18px rgba(10,15,30,.35))}
+  .boleta__hoja{padding:2.4rem 1.75rem 1.75rem;
     -webkit-mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 0/100% 12px repeat-y;mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 0/100% 12px repeat-y}
   .boleta[open] .boleta__papel{animation-name:boleta-entra}
 }
 @keyframes boleta-entra{from{translate:100% 0}}
-.boleta__cabeza{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(42,26,18,.35)}
-.boleta__titulo{margin:0;font-family:var(--f-serif);font-size:1.75rem;line-height:1.1}
-.boleta__cerrar{display:grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;background:none;border:1px solid rgba(42,26,18,.35);border-radius:2px;color:var(--tinta);cursor:pointer}
-.boleta__cerrar:hover{border-color:var(--tinta)}
-.boleta :focus-visible{outline-color:var(--honey)}
+.boleta__cabeza{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(42,26,18,.3)}
+.boleta__titulo{margin:0;font-family:var(--f-serif);font-size:clamp(1.75rem,1.5rem + .8vw,2.1rem);line-height:1.12}
+.boleta__cerrar{position:relative;z-index:2;display:grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;background:none;border:1px solid rgba(42,26,18,.4);border-radius:2px;color:var(--tinta);cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+.boleta__cerrar:hover{border-color:var(--tinta);background:rgba(42,26,18,.06)}
+.boleta :focus-visible{outline-color:var(--aereo)}
+/* el matasellos de las etiquetas selladas, en grande, mientras haya algo en el pedido */
+.boleta__matasellos{position:absolute;z-index:1;top:.7rem;right:4.6rem;width:min(12.5rem,46%);color:var(--cereza);mix-blend-mode:multiply;opacity:0;pointer-events:none;overflow:visible;rotate:-6deg;transition:opacity .3s}
+.boleta:has([data-con-items]:not([hidden])) .boleta__matasellos,.boleta.is-enviada .boleta__matasellos{opacity:.8}
 .boleta__lineas{list-style:none;margin:0;padding:0}
-.linea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;padding:1rem 0;border-bottom:1px dashed rgba(42,26,18,.35)}
-.linea__nombre{margin:0;font-weight:600;line-height:1.3}
-.linea__nombre::before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-right:.45rem;background:var(--banda,var(--honey))}
-.linea__detalle{display:block;margin-top:.15rem;font-weight:400;font-size:.8125rem;color:var(--tinta-2)}
-.linea__subtotal{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.linea__control{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+/* cada línea: un sello con el color del producto, el nombre en Castoro (como las etiquetas) y su subtotal */
+.linea{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.15rem .9rem;align-items:start;padding:1.1rem 0 .7rem;border-bottom:1px solid rgba(42,26,18,.3)}
+.linea__sello{--r:2px;--s:6px;grid-row:1/3;width:2rem;height:2.5rem;margin-top:.15rem;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0)),var(--banda,var(--honey))}
+.linea__nombre{grid-column:2;margin:0;font-family:var(--f-serif);font-size:1.2rem;line-height:1.2}
+.linea__detalle{display:block;margin-top:.2rem;font-family:var(--f-sans);font-size:.8125rem;line-height:1.35;color:var(--tinta-2)}
+.linea__subtotal{grid-column:3;margin:.1rem 0 0;font-weight:600;font-stretch:88%;font-size:1.0625rem;font-variant-numeric:tabular-nums;text-align:right}
+.linea__control{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.5rem}
 .linea__quitar{min-height:var(--tap);padding:0;background:none;border:0;color:var(--cereza);font-size:.875rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .boleta__vacia{margin:1.5rem 0;color:var(--tinta-2)}
-.boleta__total{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin:1.25rem 0 .25rem;font-variant-numeric:tabular-nums}
-.boleta__total span:first-child{font-size:.75rem;font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+/* el total, como el precio de las etiquetas */
+.boleta__total{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:1rem 0 0;padding:.7rem 0;border-bottom:1px solid rgba(42,26,18,.3);font-variant-numeric:tabular-nums}
+.boleta__total span:first-child{font-size:.72rem;font-stretch:80%;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
 .boleta__total b{font-size:1.75rem;font-weight:600;font-stretch:88%}
-.boleta__usd{font-size:.875rem;color:var(--tinta-2)}
-.campo--nota textarea{display:block;width:100%;min-height:4.5rem;padding:.6rem .75rem;background:rgba(255,255,255,.35);border:1px solid rgba(42,26,18,.4);border-radius:2px;color:var(--tinta);resize:vertical;font-size:.9375rem}
-.campo--nota textarea::placeholder{color:var(--tinta-2);opacity:1}
-.campo--nota textarea:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
-.boleta .boton--ancho{margin-top:1.25rem}
+.boleta__usd{font-size:.8rem;color:var(--tinta-2)}
+/* datos para el envío: casillas como las de las etiquetas */
+.envio{min-width:0;margin:1.4rem 0 0;padding:0;border:0}
+.envio__titulo{float:left;width:100%;margin:0;padding:0;font-family:var(--f-serif);font-size:1.2rem;line-height:1.2}
+.envio__titulo+.campo{clear:both}
+.campo--texto :is(input,textarea){display:block;width:100%;min-height:var(--tap);padding:.6rem .8rem;background:var(--papel-luz);border:1px solid rgba(42,26,18,.4);border-radius:2px;color:var(--tinta);font-size:1rem;line-height:1.4}
+.campo--texto textarea{min-height:4.2rem;resize:vertical}
+.campo--texto :is(input,textarea)::placeholder{color:var(--tinta-2);opacity:1}
+.campo--texto :is(input,textarea):hover{border-color:var(--tinta)}
+.campo--texto :is(input,textarea):focus-visible{outline:2px solid var(--aereo);outline-offset:2px}
+.campo--texto [aria-invalid="true"]{border-color:var(--cereza);box-shadow:inset 0 0 0 1px var(--cereza)}
+.envio__error{margin:.35rem 0 0;font-size:.8125rem;line-height:1.35;color:var(--cereza)}
+.envio__error[hidden]{display:none}
+/* el botón de enviar, en azul vía aérea en lugar del ámbar */
+.boleta .boton--enviar{margin-top:1.25rem;background:var(--aereo);color:var(--papel-luz);box-shadow:inset 0 -3px 0 rgba(10,15,30,.25)}
+.boleta .boton--enviar:hover{background:#22397D}
+.boleta__seguir{display:block;width:100%;min-height:var(--tap);margin-top:.35rem;padding:0;background:none;border:0;color:var(--tinta);font-size:.9375rem;text-align:center;text-decoration:underline;text-decoration-color:rgba(42,26,18,.45);text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
+.boleta__seguir:hover{text-decoration-color:var(--tinta)}
 .boleta__aviso,.boleta__enviado{margin:.75rem 0 0;font-size:.8125rem;color:var(--tinta-2)}
 .boleta__enviado{color:var(--tinta);font-weight:500}
 .boleta__vaciar{min-height:var(--tap);margin-top:.5rem;padding:0;background:none;border:0;color:var(--tinta-2);font-size:.875rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .boleta__vaciar:hover{color:var(--tinta)}
-.boleta__matasellos{position:absolute;top:4.25rem;right:.5rem;width:12rem;color:var(--cereza);mix-blend-mode:multiply;opacity:0;pointer-events:none;overflow:visible}
-.boleta.is-enviada .boleta__matasellos{opacity:.9}
 [data-con-items][hidden],[data-vacia][hidden]{display:none}
 .cantidad--chica .cantidad__btn{width:2.5rem}
 /* ============ FIN: PEDIDO ============ */
