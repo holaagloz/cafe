@@ -337,7 +337,7 @@ ${sprite()}
   <button type="button" class="boton boton--chico" data-abrir-pedido aria-haspopup="dialog" aria-controls="boleta">${t.boleta.verPedido}${icono('flecha')}</button>
 </div>
 
-<dialog class="boleta" id="boleta" aria-labelledby="t-boleta">
+<dialog class="boleta" id="boleta" aria-labelledby="t-boleta" data-lenis-prevent>
   <div class="boleta__papel">
    <div class="boleta__hoja">
     <svg class="boleta__matasellos" viewBox="0 0 270 150" aria-hidden="true" focusable="false" data-boleta-matasellos><use href="#matasellos"/></svg>
